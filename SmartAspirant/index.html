@@ -217,6 +217,7 @@
         <nav class="sa-toc" aria-label="On this page">
             <a href="#why">Why it exists</a>
             <a href="#screens">Screens</a>
+            <a href="#planner">Adaptive Planner</a>
             <a href="#data">Where your data lives</a>
             <a href="#screen-build">How a screen is built</a>
             <a href="#ai">Working with AI</a>
@@ -263,6 +264,43 @@
             </div>
         </section>
 
+        <section class="sl-section" id="planner">
+            <h2>Adaptive Planner</h2>
+            <p class="sa-p">The planner answers "what do I do today?" without asking you to plan. It builds a short list of three to five cards from what is already in the app, keeps it near the daily time you set, and never marks anything overdue. AI is optional: every part works offline, and an AI button only runs when you tap it.</p>
+            <div class="sl-grid">
+                <div class="sl-feat"><i class="fas fa-list-check" aria-hidden="true"></i><h3>Today, built for you</h3><p>Due spaced reviews come first, then the next topic in your syllabus, then your own tasks for the day. The first card is docked as "Next up" with a Start button. "Why this list?" explains the order in plain words.</p></div>
+                <div class="sl-feat"><i class="fas fa-scale-balanced" aria-hidden="true"></i><h3>Behind today? Recalibrate</h3><p>One tap gives a lighter day: reviews stay first, the time per item is halved and the list shrinks to three. "Back to a normal day" undoes it. You can also ask AI for a light plan, which sends topic names and counts only.</p></div>
+                <div class="sl-feat"><i class="fas fa-inbox" aria-hidden="true"></i><h3>Backlog, not guilt</h3><p>Ideas and tasks with no date wait in Backlog. Each row has one-tap Add to today, Edit and Delete. A task you skip on Today can go to tomorrow or back to Backlog, and End day moves anything unfinished to tomorrow quietly.</p></div>
+                <div class="sl-feat"><i class="fas fa-calendar-week" aria-hidden="true"></i><h3>Week, pace and activity</h3><p>The week at a glance, how many topics a day cover what is left before the exam, a calendar export (.ics) for today or the week, an 8-week activity heatmap and a day-by-day tree of what you studied.</p></div>
+            </div>
+            <h3 class="sa-subhead">On a phone <span class="sa-hint">(scroll sideways)</span></h3>
+            <div class="sa-phones" tabindex="0" aria-label="Planner phone screenshots">
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-today-phone.webp" width="780" height="1688" alt="Planner Today view with four cards, review due first, and a docked Next up bar" loading="lazy" decoding="async"><figcaption><b>Today.</b> Four cards inside 120 minutes; the due review is first and docked as Next up.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-behind-phone.webp" width="780" height="1688" alt="Behind today sheet showing a lighter list of three cards with halved minutes and a Simplify today button" loading="lazy" decoding="async"><figcaption><b>Behind today?</b> The lighter day is worked out offline; AI is an optional second step.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-why-phone.webp" width="780" height="1688" alt="Why today looks like this sheet with four plain reasons and a one-line AI note" loading="lazy" decoding="async"><figcaption><b>Why this list?</b> The reasons are offline. The AI note sends one topic name; this one came from Gemini.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-backlog-phone.webp" width="780" height="1688" alt="Backlog with three tasks, each with add to today, edit and delete buttons" loading="lazy" decoding="async"><figcaption><b>Backlog.</b> Add to today, Edit or Delete in one tap, each button at least 44 pixels.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-week-phone.webp" width="780" height="1688" alt="Week view with each day, its task count and minutes" loading="lazy" decoding="async"><figcaption><b>Week.</b> Each day with its tasks and minutes, plus pace toward the exam.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-heatmap-phone.webp" width="780" height="1688" alt="Activity heatmap of eight weeks with four shades and a subject filter" loading="lazy" decoding="async"><figcaption><b>Activity.</b> Eight weeks of study minutes from focus sessions, finished tasks and syllabus cards.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-tree-phone.webp" width="780" height="1688" alt="Days tree grouping study by day and then subject" loading="lazy" decoding="async"><figcaption><b>Days tree.</b> What you studied, grouped by day and subject, newest first.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-attendance-phone.webp" width="780" height="1688" alt="Attendance calendar for a coaching course with attended and missed days" loading="lazy" decoding="async"><figcaption><b>Attendance.</b> Mark a coaching class attended or missed for today; undo is one tap.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-today-phone-dark.webp" width="780" height="1688" alt="Planner Today view in dark mode" loading="lazy" decoding="async"><figcaption><b>Dark mode.</b> Same layout, same contrast checks.</figcaption></figure>
+            </div>
+            <h3 class="sa-subhead">On a laptop or desktop</h3>
+            <div class="sa-desks">
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-today-desktop.webp" width="2560" height="1600" alt="Planner Today view on desktop" loading="lazy" decoding="async"><figcaption><b>Today on desktop.</b> The same list with the sidebar navigation.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-week-desktop.webp" width="2560" height="1600" alt="Planner Week view on desktop with pace and calendar export" loading="lazy" decoding="async"><figcaption><b>Week on desktop.</b> Pace, calendar export, activity, courses and attendance.</figcaption></figure>
+                <figure><img src="../assets/projects/SmartAspirant_images/v2/planner-timetable-desktop.webp" width="2560" height="1600" alt="Import a timetable sheet: pasted coaching timetable and three proposed tasks matched to syllabus topics" loading="lazy" decoding="async"><figcaption><b>Import a timetable.</b> Paste what your coach sent; one AI call matches it to your syllabus topics. You keep, edit or drop each row, and nothing is added until you tap Add.</figcaption></figure>
+            </div>
+            <div class="sa-card" style="margin-top:1.5rem">
+                <h3><i class="fas fa-gauge-simple" aria-hidden="true"></i> Light on AI and tokens</h3>
+                <ul class="sa-list">
+                    <li><b>Offline first:</b> Today, Behind today, Why this list, pace and the heatmap are computed on the device. AI only adds an optional note or proposal.</li>
+                    <li><b>One call per tap:</b> no background calls; each AI button makes one request with the smallest context it needs (one topic name for the note, topic names and counts for a light plan).</li>
+                    <li><b>Minimal thinking and a cache:</b> requests use the lowest thinking level, and the same answer is reused for 24 hours.</li>
+                    <li><b>Fails politely:</b> if the key hits its rate limit, the app stops after one request and the offline plan stays in place.</li>
+                </ul>
+            </div>
+        </section>
         <section class="sl-section" id="data">
             <h2>Where your data lives</h2>
             <p class="sa-p">There is no account to create and no database of ours holding your study history. The site is a set of static files; once loaded, the app runs entirely in your browser and keeps everything there. The diagram shows every place data can go, and when.</p>
@@ -468,7 +506,7 @@
             <div class="sa-stats">
                 <div class="sa-stat"><b>WCAG 2.2 AA</b><span>no automated accessibility violations on the redesigned pages, light and dark</span></div>
                 <div class="sa-stat"><b>1 tap</b><span>to start a session, open Videos, Saved or the tour from Home; 2 to reach the Planner</span></div>
-                <div class="sa-stat"><b>531</b><span>automated tests, including prompt-separation and offline-ID regression tests</span></div>
+                <div class="sa-stat"><b>652</b><span>automated tests, including prompt-separation and offline-ID regression tests</span></div>
                 <div class="sa-stat"><b>Offline</b><span>Home loads without a connection once the app has been opened</span></div>
             </div>
             <h3 class="sa-subhead">Built with</h3>
@@ -485,6 +523,7 @@
                 <li><b>December 2025:</b> started as the Gemini Adaptive Planner.</li>
                 <li><b>November 2026:</b> rebuilt as Smart Aspirant with multi-exam support, local-first storage and a responsive design.</li>
                 <li><b>December 2026:</b> phone-first redesign on A2UI: one next step, the toolkit on the first screen, Explore, a first-visit tour, and AI guardrails across every feature.</li>
+                <li><b>December 2026:</b> Adaptive Planner rebuilt: a generated Today list, Backlog, "Behind today?" recalibration, Week pace, activity heatmap, attendance and optional AI timetable import.</li>
             </ul>
         </section>
 
