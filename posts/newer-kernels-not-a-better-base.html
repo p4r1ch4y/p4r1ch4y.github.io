@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>Newer custom kernels are not a better base, but their fixes are worth taking - Subrata Choudhury</title>
+    <meta name="description" content="Comparing recently released community kernels by their source code: why mine stays the base and which kinds of fixes to take from the others.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/newer-kernels-not-a-better-base.html">
+    <meta property="og:title" content="Newer custom kernels are not a better base, but their fixes are worth taking">
+    <meta property="og:description" content="Comparing recently released community kernels by their source code: why mine stays the base and which kinds of fixes to take from the others.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/newer-kernels-not-a-better-base.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/portfolio-preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">Newer custom kernels are not a better base, but their fixes are worth taking</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 27, 2026</span> • <span>Category: Android / Security</span> • <span>Part 3 of 3</span>
+                </div>
+
+                <p class="blog-post-tldr">TL;DR: I compared the newest community kernels for my phone by reading their source. Newer does not mean safer: one switched off a protection (CFI) and none closed the hole my kernel already closes. My kernel stays the base, and I take five groups of fixes from the others.</p>
+
+                <p>Custom kernel releases look attractive because their version numbers keep rising. I wanted to know whether any of them should replace the kernel I patched in Part 2, so I downloaded the public sources and read them. I only read them. Nothing was run on the phone.</p>
+
+                <h2>The comparison</h2>
+                <div class="table-scroll"><table>
+                    <tr><th>Kernel</th><th>Newer than mine</th><th>First fix inside</th><th>CFI protection</th><th>Verdict</th></tr>
+                    <tr><td>Release on the phone</td><td>No</td><td>No, I add it</td><td>Off</td><td>Bridge</td></tr>
+                    <tr><td>Next release of the same project</td><td>No</td><td>No, I add it</td><td>On</td><td>My base</td></tr>
+                    <tr><td>Community kernel A</td><td>Slightly</td><td>No</td><td>Off</td><td>Source of fixes</td></tr>
+                    <tr><td>Community kernel B</td><td>Slightly</td><td>No</td><td>Off</td><td>Second source</td></tr>
+                    <tr><td>Community kernel C</td><td>No</td><td>No</td><td>Not set</td><td>A year old, root built in</td></tr>
+                    <tr><td>Community kernel D</td><td>Slightly</td><td>Unknown</td><td>Unknown</td><td>No source found</td></tr>
+                </table></div>
+                <p>CFI (control-flow integrity) makes it harder to turn a memory bug into running attacker code. My chosen base has it on. The newer kernels have it off, and none has the first fix.</p>
+
+                <h2>Would a newer kernel save battery?</h2>
+                <p>Hardly. What the newer kernels improve kept the phone awake for at most 83 minutes in 38 hours. The search for the missing NFC chip kept it awake for almost 11 hours. Removing NFC, already planned, helps far more. Two people in an owners' group also report heat with one of them. That is two reports without measurements, so treat it as a hint only.</p>
+
+                <h2>What I take from them</h2>
+                <p>Five groups of fixes, each applying cleanly on top of my first fix: three groups of publicly disclosed security fixes, one race condition in a secure-world driver, and one USB fix. The most urgent one closes a second hole that is open on my phone today. It is already closed in the kernel prepared for my own ROM. The kernel with both fixes is built, and the plan is the same as before: run it from memory first, then do one install that closes both holes.</p>
+
+                <h2>What is not proven</h2>
+                <ul>
+                    <li>The kernel with both fixes has not run on the phone yet, and the other fixes are not built.</li>
+                    <li>The newer kernels were read, not tried on my phone.</li>
+                    <li>How easily an app could use these holes on this phone was not checked.</li>
+                </ul>
+                <p>Lesson from the series so far: a version number tells you what changed in the code, not whether the protections you rely on are still switched on. Compare the configuration and the fixes, then decide.</p>
+
+                <p><em>Previous: <a href="rom-first-kernel-trial.html">Part 2</a>. Start of the series: <a href="custom-rom-own-build.html">Part 1</a>.</em></p>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>
