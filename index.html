@@ -274,6 +274,17 @@
         .card-links { display: flex; gap: 1rem; font-size: 11.5px; color: var(--ink-muted); }
         .card-links a { color: var(--ink-muted); }
         .card-links a:hover { color: var(--accent); }
+        /* Latest blog post card (filled by latest-post.js from blog.html) */
+        .latest-card { border-left: 3px solid var(--accent); position: relative; }
+        .latest-card:hover { border-left-color: var(--accent); }
+        .latest-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* whole card is clickable */
+        .latest-card .card-links a { position: relative; z-index: 1; }
+        .latest-card h3 a:focus-visible, .latest-card .card-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+        .latest-card .latest-date { font-size: 11px; color: var(--ink-muted); letter-spacing: .04em; text-transform: uppercase; }
+        .latest-card h3 { font-size: 15px; line-height: 1.35; margin: 0.35rem 0 0; }
+        .latest-card h3 a { color: var(--ink); text-decoration: none; }
+        .latest-card h3 a:hover { color: var(--accent); }
+        .latest-card .latest-skel { color: var(--ink-muted); font-size: 12px; }
 
         .exp { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
         .exp:last-child { border-bottom: 0; }
@@ -381,6 +392,22 @@
         </div>
 
         <!-- Projects -->
+        <!-- Latest blog post (dynamic) -->
+        <section>
+            <div class="sec-title">Latest from the Blog</div>
+            <div class="card latest-card" id="latest-post">
+                <div class="card-head">
+                    <div class="card-title"><span class="proj-logo ph"><i class="fas fa-feather-pointed"></i></span><span class="latest-date" id="latest-date"></span></div>
+                    <span class="badge">Latest</span>
+                </div>
+                <h3><a href="blog.html" id="latest-title">Read the blog</a></h3>
+                <p id="latest-excerpt" class="latest-skel">Field notes on public-interest tech, backend and security, Web3 and developer relations.</p>
+                <div class="card-links">
+                    <a href="blog.html" id="latest-link">Read →</a>
+                    <a href="blog.html"><i class="fas fa-list"></i> All posts</a>
+                </div>
+            </div>
+        </section>
         <section id="projects">
             <div class="sec-title">Projects I've Built</div>
             <div class="card">
@@ -573,6 +600,7 @@
 
     <script src="theme-switch.js"></script>
     <script src="activity-graph.js"></script>
+    <script src="latest-post.js" defer></script>
     <script>
         /* ---- live clock (IST) ---- */
         (function () {
