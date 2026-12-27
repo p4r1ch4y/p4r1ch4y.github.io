@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>Running my own kernel for the first time, without installing it - Subrata Choudhury</title>
+    <meta name="description" content="Backing up the radio calibration data, booting a patched kernel from memory, comparing battery use, and two bugs found along the way.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/rom-first-kernel-trial.html">
+    <meta property="og:title" content="Running my own kernel for the first time, without installing it">
+    <meta property="og:description" content="Backing up the radio calibration data, booting a patched kernel from memory, comparing battery use, and two bugs found along the way.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/rom-first-kernel-trial.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/portfolio-preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">Running my own kernel for the first time, without installing it</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 26, 2026</span> • <span>Category: Android / Security</span> • <span>Part 2 of 3</span>
+                </div>
+
+                <p class="blog-post-tldr">TL;DR: Before changing a phone, I made two checked copies of its irreplaceable data, then booted a kernel with one security fix from memory only. It ran for about 56 hours without a fault that points to it, and it did not cost battery. The trial also exposed two bugs in the ROM itself: a crash loop for hardware this model does not have, and a missing Wi-Fi calling setting.</p>
+
+                <p>A restart brings the original kernel back, so this kind of trial cannot brick the phone by itself. That is the point of loading an image into memory instead of flashing it.</p>
+
+                <h2>Step 1: back up what exists only once</h2>
+                <p>The phone keeps its network identity and factory radio calibration in a few small areas. If they are lost, calls and mobile data can stop working and no ROM brings them back. I wanted two copies before any change.</p>
+                <p>The official recovery image for the phone is genuine by checksum and signature. By my check it could not start on this ROM: the bootloader joins start files compressed in two different ways, the kernel reads the second part as a broken piece, and the init program goes missing. I replayed it with the real files to confirm. So I built a small image of my own: the ROM's own kernel, byte for byte, plus a few recovery tools, no user interface, and no flashing or formatting programs.</p>
+                <p>It worked on the first try. Thirteen partitions were copied, both copies match the checksums taken on the phone, and they are identical to each other. The helper only loads into memory. After a restart the normal system comes back.</p>
+
+                <h2>Step 2: boot the patched kernel from memory</h2>
+                <p>The first fix makes a function that handles CPU timers return early for a task that is exiting. I confirmed it in the compiled machine code. The kernel builds in about 10 minutes and has the same size as the shipped one. Before changing anything I rebuilt the original boot image byte for byte, so I knew my packing tools are faithful.</p>
+                <p>The phone started on it. Calls, mobile data, Wi-Fi, camera, fingerprint and UPI apps worked. The fingerprint module loaded and accepted the finger 4 times and rejected it 0 times. The battery was about 1.6 °C warmer after use on the cable than before.</p>
+
+                <h2>Does it cost battery?</h2>
+                <div class="table-scroll"><table>
+                    <tr><th>Row</th><th>My kernel, about 2 days</th><th>ROM's kernel, a few hours</th><th>ROM's kernel, about 2 days earlier</th></tr>
+                    <tr><td>Hours, screen off / on</td><td>25.1 / 5.9</td><td>3.3 / 4.1</td><td>26.2 / 11.1</td></tr>
+                    <tr><td>Screen-off drain</td><td>93 mA</td><td>120 mA</td><td>94 mA</td></tr>
+                    <tr><td>Deep sleep drain</td><td>42 mA</td><td>none in this period</td><td>40 mA</td></tr>
+                    <tr><td>Processor awake, screen off</td><td>57 %</td><td>61 %</td><td>55 %</td></tr>
+                    <tr><td>Screen-on drain</td><td>647 mA</td><td>673 mA</td><td>460 mA</td></tr>
+                </table></div>
+                <p>With the screen off the phone used 93 mA on my kernel and 94 mA on the ROM's over about 25 hours each. A gap of a few mA means nothing here, because use, brightness, charging and warmth differed from day to day. The phone ran empty once because it never got above 89 % and had almost six hours of screen time.</p>
+
+                <h2>Bug 1: a service for hardware the phone does not have</h2>
+                <p>The ROM's NFC app crashed about every 95 seconds. All 174 stored system crash records come from it. This model has no NFC chip. The ROM is shared with a sibling model that has one, and it tells Android the chip exists but starts the service only on the sibling. The repeated restarts kept the phone awake for almost 11 hours in a 38-hour measurement. My own ROM will leave NFC out.</p>
+
+                <h2>Bug 2: calls that stay dead until a restart</h2>
+                <p>Three times the phone showed full signal while no call came in or went out, until a restart. Android needs three settings to know which app serves Wi-Fi calling, and this ROM fills in two:</p>
+                <div class="table-scroll"><table>
+                    <tr><th>Part of Wi-Fi calling</th><th>Set in the ROM</th><th>Connected to Android</th></tr>
+                    <tr><td>Decides Wi-Fi or mobile</td><td>Yes</td><td>Yes</td></tr>
+                    <tr><td>Reports the state</td><td>Yes</td><td>Yes</td></tr>
+                    <tr><td>Opens the channel for calls</td><td>Empty</td><td>No</td></tr>
+                </table></div>
+                <p>Three times the phone tried to move calling to Wi-Fi and each time the log said the data service was not bound. The chipset's own part went to Wi-Fi anyway, so Android and that part disagreed about where calls went. Other ROMs set this value. I plan a one-line fix. Until then, setting the phone to prefer the mobile network for calls makes the risky Wi-Fi to mobile move rare.</p>
+
+                <h2>What is not proven</h2>
+                <ul>
+                    <li>That the missing setting causes the dead calls. The fault did not occur during my test, so a good test is not yet an all-clear.</li>
+                    <li>That the kernel fix closes the hole. I saw the fix in the machine code. Using the phone does not test it.</li>
+                    <li>The NFC fix: the cause is read from files, but the fix is not built or tested.</li>
+                    <li>The Bluetooth program crashed once, about a minute after a restart on the ROM's own kernel. The reason is unknown.</li>
+                </ul>
+
+                <p><em>Previous: <a href="custom-rom-own-build.html">Part 1</a>. Next: <a href="newer-kernels-not-a-better-base.html">Part 3, newer kernels and their fixes</a>.</em></p>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>

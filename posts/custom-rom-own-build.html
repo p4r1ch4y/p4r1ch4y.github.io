@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>Why I am building my own custom ROM - Subrata Choudhury</title>
+    <meta name="description" content="A field note on checking a phone's firmware against the official download, why popular custom ROMs did not fit, and why I chose to patch a release image first.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/custom-rom-own-build.html">
+    <meta property="og:title" content="Why I am building my own custom ROM">
+    <meta property="og:description" content="A field note on checking a phone's firmware against the official download, why popular custom ROMs did not fit, and why I chose to patch a release image first.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/custom-rom-own-build.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/portfolio-preview.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">Why I am building my own custom ROM</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 25, 2026</span> • <span>Category: Android / Security</span> • <span>Part 1 of 3</span>
+                </div>
+
+                <p class="blog-post-tldr">TL;DR: The custom ROM on my everyday phone had stopped getting security fixes more than a year ago. I checked what is really on the phone, looked at the popular alternatives, and decided to build a small, repeatable patch of my own instead of trusting an image from a stranger.</p>
+
+                <p>A custom ROM replaces Android. It does not replace the modem or the bootloader, which come from the phone maker. That split decides most of what is safe to try, so this series starts there. Parts 2 and 3 cover the kernel work. All notes come from my own project logs, and every claim says how it was checked. I leave out device and version details on purpose.</p>
+
+                <h2>What is on the phone today</h2>
+                <p>I compared nearly 3,900 of its system files with the official download and every one matched. Another 1,500 or so can only be read with root access, so those stay unchecked, and I left root off on purpose.</p>
+                <p>The weak point is age. Security fixes stopped more than a year ago. One of the open kernel holes was already used in real attacks.</p>
+
+                <h2>The stock firmware stays</h2>
+                <p>The modem and bootloader come from the maker's own package. I checked my copy of that package: every image file matches its published checksum. It is also my way back if something goes wrong, although restoring it erases personal data.</p>
+
+                <h2>Why not just flash a newer ROM?</h2>
+                <p>I read the sources and install scripts of several popular options without running them.</p>
+                <ul>
+                    <li><strong>A generic newer-Android image ported to the phone.</strong> It is a general system placed on the maker's old vendor files. USB debugging was patched to be on without asking for permission, so a cable could be enough to open the phone. Its kernel lacked fixes for four holes that were used in real attacks. The system file also did not match the published original.</li>
+                    <li><strong>Two well-known community ROMs.</strong> One lacks Google's core services and fakes Google's integrity answers. The images I read let a computer open the phone over USB without asking, whenever USB debugging is on.</li>
+                    <li><strong>Two more community ROMs.</strong> For this phone there are only unofficial builds, each with a known problem, and all fake the integrity check. Most of their extra features are looks that need an even newer Android anyway.</li>
+                </ul>
+                <p>I found no backdoor in the parts I could read. But none was a better base than what I already had, and I could not verify the rest.</p>
+
+                <h2>The image route</h2>
+                <p>A full source build needs a rented server for a few hours. Instead I take the monthly release of my current ROM and change files inside it on my own PC. It costs nothing and one script can repeat it each month.</p>
+                <div class="table-scroll"><table>
+                    <tr><th>What the image route gives</th><th>What it cannot do</th></tr>
+                    <tr><td>Current security fixes instead of ones more than a year old</td><td>Sign the system apps with my own key</td></tr>
+                    <tr><td>Google Play services stay, so banking and UPI apps should keep working (only the phone can prove this)</td><td>Remove the faked integrity answer built into the ROM's code</td></tr>
+                    <tr><td>A battery-draining service for hardware the phone does not have is switched off</td><td>Add features that need source changes, such as per-app sensor blocking</td></tr>
+                </table></div>
+                <p>The new base is leaner: several Google apps are not in it, so I would install what I use from the Play Store. The switch will most likely wipe the phone, so the plan includes a full backup first. Nobody has tried the jump from the old release to the new base with data kept.</p>
+
+                <h2>Guarding the work itself</h2>
+                <p>An AI agent helps with this project, so I wrote two guards that read every shell command before it runs. One refuses writes to the phone. The other refuses access to signing keys. The first version had gaps: a <code>#</code> comment hid everything after it, and commands inside loops or scripts were not seen. After repair, 280 example calls pass, and a comparison with 7,274 real earlier commands changed 8 decisions (6 false alarms gone, 1 new question, 1 new refusal).</p>
+                <p>Two independent reviews each found faults in my repairs, so a guard change now counts as done only after a comparison on real commands and a look from a fresh agent. These guards catch mistakes. They would not stop a program written to get around them. The real protection is that only I hold the keys and only I flash the phone.</p>
+
+                <h2>What is not proven</h2>
+                <ul>
+                    <li>Whether banking and UPI apps keep working on the new base. Only the phone can show it.</li>
+                    <li>Whether a data-keeping jump from the old release works. I plan with a wipe.</li>
+                    <li>The main image of the ported ROM was not read (a very large download that the host limited), so what its maker changed is unknown.</li>
+                    <li>Some findings about other ROMs come from public posts by other owners, not from my own measurements.</li>
+                </ul>
+
+                <p><em>Next: <a href="rom-first-kernel-trial.html">Part 2, running my own kernel for the first time</a>.</em></p>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>
