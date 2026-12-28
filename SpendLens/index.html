@@ -95,6 +95,7 @@
 
         /* feature grid */
         .sl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+        .lead + .sl-grid { margin-top: 1.5rem; }
         .sl-feat {
             background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
             padding: 1.4rem; transition: var(--transition-base);
@@ -286,6 +287,28 @@
                 <div class="sl-feat"><i class="fas fa-key"></i><h3>Six permissions</h3><p>The standard build requests
                     only six permissions, none of them classified as dangerous by Android.</p></div>
             </div>
+        </section>
+
+        <!-- Official NPCI tools -->
+        <section class="sl-section" id="official-tools">
+            <h2>Official UPI tools from NPCI</h2>
+            <p class="lead">NPCI, which runs UPI, now has two tools of its own for looking back at your payments. They do
+                different jobs from SpendLens, and you can use them side by side.</p>
+            <div class="sl-grid">
+                <div class="sl-feat"><i class="fas fa-layer-group"></i><h3>MyUPI (UPI Help 2.0)</h3><p>One view of your UPI
+                    payments and AutoPay mandates across banks and UPI apps. You can also raise a complaint about a
+                    payment. Start at <a href="https://www.upihelp.npci.org.in/" target="_blank" rel="noopener">upihelp.npci.org.in</a>, which
+                    opens MyUPI inside a supported UPI app.</p></div>
+                <div class="sl-feat"><i class="fas fa-chart-pie"></i><h3>BHIM 3.0 Spends Analytics</h3><p>A monthly
+                    dashboard that sorts your spending into categories on its own, to help with a budget. It covers
+                    <a href="https://www.npci.org.in/uploads/NPCI_Press_release_NBSL_Launches_Bharat_Interface_for_Money_BHIM_3_d64fe95f0e.pdf" target="_blank" rel="noopener">payments made in the BHIM app</a>.</p></div>
+                <div class="sl-feat"><i class="fas fa-book"></i><h3>Where SpendLens fits</h3><p>A private diary on your
+                    phone, with notes, tags, trips, split bills and budgets across the apps it can read. It works
+                    offline and needs no login.</p></div>
+            </div>
+            <p class="sl-note">Want the official record, or need to fix a payment? Use MyUPI. Pay mostly with BHIM? Its
+                analytics may be enough. SpendLens is an independent project and is not connected with NPCI. Checked on
+                28 December 2026.</p>
         </section>
 
         <!-- Download -->
