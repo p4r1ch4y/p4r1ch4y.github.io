@@ -93,3 +93,7 @@ html[data-reader-font="serif"] .blog-container .blog-excerpt {
 /* Embedded X posts. The quote shows as plain text until (or unless) X's own script replaces it. */
 .blog-post-body .x-post { max-width: 550px; min-height: 120px; margin: 0 auto 1.5rem; }
 .blog-post-body .x-post blockquote.twitter-tweet { margin: 0; padding: 1rem 1.15rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--paper-callout); }
+
+/* Note about reference code, near the top of an article. */
+.blog-post-body .post-note { margin: 0 0 1.75rem; padding: 0.9rem 1.15rem; border: 1px dashed var(--border-strong, var(--border-color)); border-radius: var(--radius-sm); }
+.blog-post-body .post-note p { margin: 0; font-family: var(--font-main, system-ui, sans-serif); font-size: 0.95rem; line-height: 1.6; }

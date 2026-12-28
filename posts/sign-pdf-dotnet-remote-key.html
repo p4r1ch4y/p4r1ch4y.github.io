@@ -55,7 +55,10 @@
 <p class="blog-post-tldr">TL;DR: Sometimes the signing key lives on another service and your app must never see it. You can still put a real signature in a PDF. Reserve an empty space, send only the hash, then place the returned signature in that space. The cryptography is the easy part. Page rotation, time zones, cookies and weak checks are what take the time.</p>
 
                 <p>Most PDF signing tutorials begin with a certificate file and a password. Load the key, call sign, done. But the key may belong to a person and sit inside a signing service that will never hand it over.</p>
-                <p>This guide shows how to sign a PDF in .NET when you only have access to such a service. The code is a small, complete example written for this post, and it works with any service that signs a hash and returns a standard signature.</p>
+                <p>This guide shows how to sign a PDF in .NET when you only have access to such a service. It is meant for services that sign a hash and return a standard signature.</p>
+                <aside class="post-note" aria-label="Note about the code">
+                    <p><strong>Please note:</strong> The code in this article is for reference only. It was written for this post, and it is not the code of any live or production application. The .NET classes, the iTextSharp library and the <code>pdfsig</code> tool named here are publicly available. Nothing here is copied from a private project or codebase. Review and test the code before you use it in your own application.</p>
+                </aside>
 
                 <h2>The idea: sign the hash, not the file</h2>
                 <p>A PDF signature does not cover the whole file. It covers everything except one gap, and the signature goes inside that gap. This makes a three-part process possible:</p>
