@@ -285,7 +285,7 @@
         .latest-card h3 { font-size: 15px; line-height: 1.35; margin: 0.35rem 0 0; }
         .latest-card h3 a { color: var(--ink); text-decoration: none; }
         .latest-card h3 a:hover { color: var(--accent); }
-        .latest-card .latest-skel { color: var(--ink-muted); font-size: 12px; }
+        .latest-card .latest-img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; margin: 0 0 0.9rem; border-radius: 8px; border: 1px solid var(--line); }
 
         .exp { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
         .exp:last-child { border-bottom: 0; }
@@ -396,15 +396,16 @@
         <!-- Latest blog post (dynamic) -->
         <section>
             <div class="sec-title">Latest from the Blog</div>
-            <div class="card latest-card" id="latest-post">
+            <div class="card latest-card" data-post-card="latest">
+                <img class="latest-img" data-post="image" src="assets/social/blog.png" width="1200" height="630" alt="" loading="lazy" decoding="async">
                 <div class="card-head">
-                    <div class="card-title"><span class="proj-logo ph"><i class="fas fa-feather-pointed"></i></span><span class="latest-date" id="latest-date"></span></div>
+                    <div class="card-title"><span class="proj-logo ph"><i class="fas fa-feather-pointed"></i></span><span class="latest-date" data-post="date"></span></div>
                     <span class="badge">Latest</span>
                 </div>
-                <h3><a href="blog.html" id="latest-title">Read the blog</a></h3>
-                <p id="latest-excerpt" class="latest-skel">Field notes on public-interest tech, backend and security, Web3 and developer relations.</p>
+                <h3><a href="blog.html" data-post="title" data-post-link>Read the blog</a></h3>
+                <p data-post="excerpt">Field notes on public-interest tech, backend and security, Web3 and developer relations.</p>
                 <div class="card-links">
-                    <a href="blog.html" id="latest-link">Read →</a>
+                    <a href="blog.html" data-post-link>Read →</a>
                     <a href="blog.html"><i class="fas fa-list"></i> All posts</a>
                 </div>
             </div>
@@ -511,8 +512,8 @@
         <section>
             <div class="sec-title">Experience</div>
             <div class="exp">
-                <div class="who"><span class="exp-logo ph"><i class="fas fa-building-lock"></i></span>
-                    <div><h3>Software Engineering Intern</h3><span>Confidential (under NDA)</span></div>
+                <div class="who"><span class="exp-logo ph"><i class="fas fa-landmark"></i></span>
+                    <div><h3>Software Engineer</h3><span>Ministry of Electronics and Information Technology</span></div>
                 </div>
                 <div class="when">Jan 2026 to Present</div>
             </div>

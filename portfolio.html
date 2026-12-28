@@ -332,11 +332,11 @@
                     <div class="timeline-item">
                         <div class="timeline-dot active"></div>
                         <div class="timeline-content">
-                            <h3>Software Engineering Intern</h3>
-                            <h4>Confidential (under NDA)</h4>
+                            <h3>Software Engineer</h3>
+                            <h4>Ministry of Electronics and Information Technology</h4>
                             <span class="timeline-period">Jan 2026 to Present</span>
                             <p>Full-stack engineering on a large-scale government application built as digital public
-                                infrastructure; project specifics are withheld under a Non-Disclosure Agreement. Migrated
+                                infrastructure. Migrated
                                 core services from Python to Node.js/TypeScript, integrated single sign-on end-to-end
                                 (IdP-initiated login, single logout, OTP-based MFA), and hardened file-upload and API flows.
                                 Built KPI dashboards and organisation-hierarchy views, contributed reusable common
@@ -1203,15 +1203,22 @@
                             some of it is honest field notes from inside the systems I've helped build.</p>
                     </div>
 
-                    <div class="blog-redirect-card">
-                        <div class="blog-icon">
-                            <i class="fas fa-feather-pointed"></i>
-                        </div>
-                        <h3>Visit My Blog</h3>
-                        <p>Tutorials and field notes on the things I build.</p>
-                        <a href="blog.html" class="btn btn--primary blog-btn">
-                            <i class="fas fa-book-open"></i> Read My Articles
+                    <!-- Filled by latest-post.js from blog.html -->
+                    <div class="blog-redirect-card blog-feature" data-post-card="featured">
+                        <a href="blog.html" class="blog-feature-img" data-post-link tabindex="-1" aria-hidden="true">
+                            <img data-post="image" src="assets/social/blog.png" width="1200" height="630" alt="" loading="lazy" decoding="async">
                         </a>
+                        <div class="blog-feature-body">
+                            <span class="blog-feature-label" data-post="label">From the blog</span>
+                            <h3><a href="blog.html" data-post="title" data-post-link>Visit My Blog</a></h3>
+                            <p data-post="excerpt">Tutorials and field notes on the things I build.</p>
+                            <div class="blog-feature-actions">
+                                <a href="blog.html" class="btn btn--primary blog-btn" data-post-link>
+                                    <i class="fas fa-book-open"></i> <span data-post="action">Read My Articles</span>
+                                </a>
+                                <a href="blog.html" class="blog-feature-all">All articles</a>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="blog-topics">
@@ -1379,6 +1386,7 @@
     <script src="theme-switch.js"></script>
     <script src="app.js"></script>
     <script src="activity-graph.js"></script>
+    <script src="latest-post.js" defer></script>
     <script>
         // JS for the typewriter effect - UPDATED WITH NEW STRINGS
         document.addEventListener('DOMContentLoaded', function () {
