@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>What sample PHP taught us about Parichay SSO - Subrata Choudhury</title>
+    <meta name="description" content="Connecting an app to Parichay single sign-on: what the sample PHP modules taught us, the problems we met, how we fixed them, and tested PHP code.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/parichay-sso-php-lessons.html">
+    <meta property="og:title" content="What sample PHP taught us about Parichay SSO">
+    <meta property="og:description" content="Connecting an app to Parichay single sign-on: what the sample PHP modules taught us, the problems we met, how we fixed them, and tested PHP code.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/parichay-sso-php-lessons.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/social/parichay-sso-php-lessons.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="What sample PHP taught us about Parichay SSO">
+    <meta property="og:site_name" content="Subrata Choudhury">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@iamcsubrata">
+    <meta name="twitter:creator" content="@iamcsubrata">
+    <meta name="twitter:image" content="https://p4r1ch4y.github.io/assets/social/parichay-sso-php-lessons.png">
+    <meta name="twitter:image:alt" content="What sample PHP taught us about Parichay SSO">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">What sample PHP taught us about Parichay SSO</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 28, 2026</span> • <span>Category: PHP / Single sign-on</span>
+                </div>
+
+                <p class="blog-post-tldr">TL;DR: We connected an application to Parichay, the single sign-on for government staff in India. We began by reading sample PHP modules. The PHP was easy to follow. Clocks, one eaten character, a test server that was too kind and a wrong return address took the real effort. After it went live, we turned what we learned into shared guides, so other teams could skip those problems.</p>
+                <p><a href="https://www.nic.gov.in/project/parichay/" target="_blank" rel="noopener noreferrer">Parichay</a> is run by the National Informatics Centre (NIC). A government employee signs in once and can then open many government applications. For a developer, this means your app no longer checks a password. It sends the person to Parichay and has to understand what comes back.</p>
+                <p>This is the story of how we got there, and what I would tell another PHP developer.</p>
+                <aside class="post-note" aria-label="Note about the code">
+                    <p><strong>Please note:</strong> The code in this article is for reference only. It was written for this post, with made-up names, and it is not the code of any live or production application. Parichay and the PHP features named here are publicly known. Nothing here is copied from a private project or codebase. For the real addresses, field names and signing rules, use the documents NIC gives your team when you register.</p>
+                </aside>
+                <h2>We started by reading PHP</h2>
+                <p>We were given sample PHP modules from earlier integrations. Our own application was not written in PHP, so we could not simply paste them in. That turned out to be useful, because we had to understand every step.</p>
+                <p>The samples were written for different PHP frameworks. Once we set the framework code aside, the same short story was left:</p>
+                <ol>
+                    <li><strong>Start.</strong> The app asks a small helper program, running privately beside it, to sign a login link. The browser goes to Parichay with that link.</li>
+                    <li><strong>Sign in.</strong> The person signs in on Parichay's own page.</li>
+                    <li><strong>Return.</strong> The browser comes back to the app with a one-time ticket.</li>
+                    <li><strong>Exchange.</strong> The app gives the ticket to the helper, on the server side, and gets the person's details.</li>
+                    <li><strong>Decide.</strong> The app finds that person in its own user list and starts its own session.</li>
+                </ol>
+                <p>We wrote these steps down, then compared the samples with the official document line by line. I recommend this. A sample shows what worked for one team on one day. The document says what is expected.</p>
+                <h2>The problems we met</h2>
+                <h3>Seconds or milliseconds?</h3>
+                <p>The login link carries the current time, and the time is part of what gets signed. PHP's <code>time()</code> counts seconds, but many services count milliseconds, and our sources did not agree. If you choose the wrong one, the link still looks perfect, but the signature is wrong and nothing tells you why. We noticed the difference while comparing on paper, before the first real test, and the fix was one line. Check the unit in the document you receive.</p>
+                <h3>A failure dressed as success</h3>
+                <p>Sometimes the exchange failed and we still got HTTP 200, the code for "all good". The bad news was only in the text of the reply. A related trap: "I processed your request" and "this session is valid" can be two separate fields. Read both. This small function treats anything unexpected as a failure:</p>
+                <pre><code>function callHelper(string $path, array $body): array
+{
+    $ch = curl_init(HELPER_URL . $path);
+    curl_setopt_array($ch, [
+        CURLOPT_POST           =&gt; true,
+        CURLOPT_POSTFIELDS     =&gt; json_encode($body, JSON_THROW_ON_ERROR),
+        CURLOPT_HTTPHEADER     =&gt; ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER =&gt; true,
+        CURLOPT_CONNECTTIMEOUT =&gt; 3,
+        CURLOPT_TIMEOUT        =&gt; 8,
+    ]);
+    $raw  = curl_exec($ch);
+    $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    if ($raw === false || $code !== 200) {
+        throw new RuntimeException('Sign-in helper did not answer properly');
+    }
+
+    $data = json_decode($raw, true);
+    if (!is_array($data) || ($data['status'] ?? '') !== 'success') {
+        throw new RuntimeException('Sign-in helper refused the request');
+    }
+    return $data;
+}</code></pre>
+                <p>It also sets time limits. Without them, one slow reply can keep your PHP workers waiting until nobody can sign in.</p>
+                <h3>The missing equals sign</h3>
+                <p>Our app cleaned risky characters from all incoming text, and <code>=</code> was one of them. The ticket was base64 text, which often ends in <code>=</code>. So our own safety filter was damaging good tickets, and the error only said that decryption had failed. We excluded the sign-in routes from that filter. If a token breaks for no clear reason, compare its length when it leaves and when it arrives.</p>
+                <h3>Our test server was too kind</h3>
+                <p>While we waited for access, we built a stand-in for the service, so that we could keep working. It was a great help, but it had one bad habit: it sent back the same value we had sent. Our code used that to check the reply, and every test passed.</p>
+                <p>The real service returns a new ticket of its own. Our check would have refused every real person. We changed it to accept each ticket once, whatever its value, and let the exchange prove that it is genuine:</p>
+                <pre><code>function ticketIsNew(PDO $db, string $ticket): bool
+{
+    try {
+        $db-&gt;prepare('INSERT INTO used_tickets (hash, used_at) VALUES (?, ?)')
+           -&gt;execute([hash('sha256', $ticket), time()]);
+        return true;
+    } catch (PDOException $e) {
+        if (str_starts_with((string) $e-&gt;getCode(), '23')) return false; // already used
+        throw $e;
+    }
+}</code></pre>
+                <p>Here <code>hash</code> is the primary key of the table. The database refuses a second copy, even when two requests arrive at the same moment. We also learned to make a stand-in behave like the real service, including its odd parts.</p>
+                <h3>Right door, wrong address</h3>
+                <p>The service sends people back to the address you registered, not the one you have in mind. We had registered one page, but our code was waiting on another. We made the registered page pass the ticket along. It is easier to agree on the exact address before you send the form.</p>
+                <h3>It was not our bug</h3>
+                <p>For a while every attempt was refused, and we suspected our signature. Then we tried a service name that did not exist and got the same answer. That told us our service was simply not switched on yet. When NIC activated it, the same code reached the real login page. One cheap test can save days of looking in the wrong place.</p>
+                <h2>The return page, put together</h2>
+                <p>This is the page that receives the person. The start page only has to save <code>$_SESSION['login_started'] = time()</code> before it sends the browser away.</p>
+                <pre><code>session_start();
+$ticket  = $_GET['ticket'] ?? '';
+$started = $_SESSION['login_started'] ?? 0;
+unset($_SESSION['login_started']);
+
+if (!is_string($ticket) || $ticket === '' || time() - $started &gt; 600) {
+    stopLogin('Please start the sign-in again.');
+}
+if (!ticketIsNew($db, $ticket)) {
+    stopLogin('This sign-in link was already used.');
+}
+
+try {
+    $person = callHelper('/exchange', ['ticket' =&gt; $ticket])['person'] ?? [];
+} catch (Throwable $e) {
+    error_log('SSO: ' . $e-&gt;getMessage());   // never log the ticket
+    stopLogin('Sign-in did not work. Please try again.');
+}
+
+$user = empty($person['id']) ? null : findActiveUser($db, $person['id']);
+if (!$user) {
+    stopLogin('You are signed in, but you have no account here yet.');
+}
+
+session_regenerate_id(true);
+$_SESSION['user_id'] = $user['id'];
+header('Location: /home');</code></pre>
+                <ul>
+                    <li><strong>It expects a visitor.</strong> A ticket is accepted only in a browser that started a sign-in here in the last ten minutes.</li>
+                    <li><strong>It gives a new session id.</strong> <code>session_regenerate_id(true)</code> makes any id known before the login useless.</li>
+                    <li><strong>It logs the problem, not the ticket.</strong> Tickets and personal details do not belong in log files.</li>
+                </ul>
+                <h2>Who you are is not what you may do</h2>
+                <p>Parichay tells you who the person is. Your app must still decide whether they may enter. We never create an account just because a sign-in worked. If the person has no account, we say so clearly and tell them it is not a password problem.</p>
+                <p>Match people by the permanent id the service gives you, not only by email, because email addresses change. And check on every sign-in that the account is still allowed. A person who has left should not get back in through a new door.</p>
+                <p>Logout needs the same care. End your own session and tell the service as well. If the service can call your app to say that someone has logged out, check that the message is genuine. Otherwise anyone could log your users out.</p>
+                <h2>How I tested the code in this post</h2>
+                <p>I ran it on PHP 8.3 with a small fake helper. A good ticket signed the person in and changed the session id. These were all refused: a used ticket, a missing ticket, a browser that had not started a sign-in, an error hidden in a 200 reply, a broken helper, a helper that was too slow, an unknown person and a disabled account. When five browsers used one ticket at the same time, only one got in. I did not run this PHP code against Parichay itself.</p>
+                <h2>After it went live</h2>
+                <p>We tested the full journey on the staging service, fixed what we found and then took it to production. We could have stopped there. But every new team would meet the same small problems, one by one, so we wrote them down.</p>
+                <p>We shared a plain-language guide to registration and testing, developer documents, and a small reusable service that handles the difficult part. They went into a set of common components that other teams can use. The service speaks plain HTTP, so a PHP app can call it as easily as any other.</p>
+                <p>Other developers have since used that material to solve their own integration problems, and it saved them some time. For me, that is the best result of this work. The code helped one application. The notes keep helping people we have never sat with.</p>
+                <h2>If you are starting today</h2>
+                <ul>
+                    <li>Send the registration form in the first week, and ask for a test user in the same request.</li>
+                    <li>Agree on the exact return address before you send it.</li>
+                    <li>Read the official document next to any sample code, and trust the document.</li>
+                    <li>Keep the helper private, and keep its keys out of your code.</li>
+                    <li>Add a switch that turns the new login off without a new release.</li>
+                    <li>Write down each problem as you solve it. Someone is about to meet the same one.</li>
+                </ul>
+                <p>Have you connected a PHP app to a single sign-on service? Tell me in the comments what took you the longest. Please leave out keys, tickets and internal addresses.</p>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>
