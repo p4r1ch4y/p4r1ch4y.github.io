@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>Sign a PDF in .NET without holding the key - Subrata Choudhury</title>
+    <meta name="description" content="Sign a PDF in C# when the key sits on a remote service: send only the hash, embed the signature, avoid common traps and verify the result.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/sign-pdf-dotnet-remote-key.html">
+    <meta property="og:title" content="Sign a PDF in .NET without holding the key">
+    <meta property="og:description" content="Sign a PDF in C# when the key sits on a remote service: send only the hash, embed the signature, avoid common traps and verify the result.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/sign-pdf-dotnet-remote-key.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/social/sign-pdf-dotnet-remote-key.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sign a PDF in .NET without holding the key">
+    <meta property="og:site_name" content="Subrata Choudhury">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@iamcsubrata">
+    <meta name="twitter:creator" content="@iamcsubrata">
+    <meta name="twitter:image" content="https://p4r1ch4y.github.io/assets/social/sign-pdf-dotnet-remote-key.png">
+    <meta name="twitter:image:alt" content="Sign a PDF in .NET without holding the key">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">Sign a PDF in .NET without holding the key</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 28, 2026</span> • <span>Category: .NET / Security</span>
+                </div>
+
+<p class="blog-post-tldr">TL;DR: Sometimes the signing key lives on another service and your app must never see it. You can still put a real signature in a PDF. Reserve an empty space, send only the hash, then place the returned signature in that space. The cryptography is the easy part. Page rotation, time zones, cookies and weak checks are what take the time.</p>
+
+                <p>Most PDF signing tutorials begin with a certificate file and a password. Load the key, call sign, done. But the key may belong to a person and sit inside a signing service that will never hand it over.</p>
+                <p>This guide shows how to sign a PDF in .NET when you only have access to such a service. The code is a small, complete example written for this post, and it works with any service that signs a hash and returns a standard signature.</p>
+
+                <h2>The idea: sign the hash, not the file</h2>
+                <p>A PDF signature does not cover the whole file. It covers everything except one gap, and the signature goes inside that gap. This makes a three-part process possible:</p>
+                <ol>
+                    <li><strong>Prepare.</strong> Add a signature field with an empty space, and hash everything around it.</li>
+                    <li><strong>Sign.</strong> Send the hash to the service. The person approves it there, and a signature comes back.</li>
+                    <li><strong>Embed.</strong> Put that signature into the space. No other byte may change.</li>
+                </ol>
+                <p>The document never leaves your server, and the key never leaves the service. Each side sees only what it needs.</p>
+
+                <h2>Prepare and embed in C#</h2>
+                <p>This uses iTextSharp 5, which runs on both .NET Framework and modern .NET. That helps if you have an older app to support. It is an old library under the AGPL, so check that the licence suits your project. Newer iText versions use the same idea.</p>
+                <pre><code>const int Reserved = 16000;   // bytes kept free for the signature
+
+public static byte[] Prepare(byte[] pdf, string field, out byte[] hash)
+{
+    var reader = new PdfReader(pdf);
+    int page = reader.NumberOfPages;
+    Rectangle size = reader.GetPageSizeWithRotation(page);
+
+    var output = new MemoryStream();
+    var stamper = PdfStamper.CreateSignature(reader, output, '\0', null, true);
+    var look = stamper.SignatureAppearance;
+    look.SetVisibleSignature(
+        new Rectangle(size.Right - 230, 36, size.Right - 30, 96), page, field);
+
+    var slot = new HashOnly();
+    MakeSignature.SignExternalContainer(look, slot, Reserved);
+    hash = slot.Hash;
+    return output.ToArray();
+}</code></pre>
+                <p>Two small classes do the work. The first captures the hash and returns nothing. The second returns the signature you received:</p>
+                <pre><code>class HashOnly : IExternalSignatureContainer
+{
+    public byte[] Hash;
+    public void ModifySigningDictionary(PdfDictionary d)
+    {
+        d.Put(PdfName.FILTER, PdfName.ADOBE_PPKLITE);
+        d.Put(PdfName.SUBFILTER, PdfName.ADBE_PKCS7_DETACHED);
+    }
+    public byte[] Sign(Stream data)
+    {
+        using (var sha = SHA256.Create()) Hash = sha.ComputeHash(data);
+        return new byte[0];
+    }
+}
+
+class Fixed : IExternalSignatureContainer
+{
+    readonly byte[] signature;
+    public Fixed(byte[] signature) { this.signature = signature; }
+    public void ModifySigningDictionary(PdfDictionary d) { }
+    public byte[] Sign(Stream data) { return signature; }
+}</code></pre>
+                <p>Later, perhaps minutes later and in a different request, you finish the job:</p>
+                <pre><code>public static byte[] Embed(byte[] prepared, string field, byte[] signature)
+{
+    var output = new MemoryStream();
+    MakeSignature.SignDeferred(
+        new PdfReader(prepared), field, output, new Fixed(signature));
+    return output.ToArray();
+}</code></pre>
+                <p>Store the <em>prepared</em> file between the two steps, not the original. If you prepare the original again, the time inside it changes, so the hash changes and the signature no longer fits.</p>
+
+                <h2>Traps to watch for</h2>
+                <h3>The signature box disappeared on rotated pages</h3>
+                <p>A scanned page is often stored sideways with a note that says "rotate me". <code>GetPageSize</code> gives the stored size. <code>GetPageSizeWithRotation</code> gives what the reader sees, and that is what the signature box needs. Test 0, 90, 180 and 270 degrees.</p>
+                <h3>The clock was right and still wrong</h3>
+                <p>A server set to UTC and a service that expects local time will disagree by hours, and the request is refused as too old or from the future. Choose the time zone in code instead of trusting the server. Use the same clock for the printed date and the date inside the signature.</p>
+                <h3>A dash in the file name broke the request</h3>
+                <p>File names contain long dashes, accents and many scripts. Some services accept only plain ASCII in certain fields. Clean the label you send, and keep the original name for the user.</p>
+                <h3>The person was logged out after signing</h3>
+                <p>The service sends the browser back with a POST from another site. Browsers may leave out your login cookie on that request, so the server thinks it is a new visitor and starts a fresh session over the old one. Keep the return page free of sessions. Find the pending request by its own id, and let the original tab pick up the result.</p>
+                <h3>The second signature failed</h3>
+                <p>A field name can be used only once in a PDF. Give every signing attempt its own name and its own transaction id. Add new signatures in append mode, the <code>true</code> at the end of <code>CreateSignature</code>, or you will break the earlier ones.</p>
+                <h3>The name in the certificate could not be read</h3>
+                <p>.NET has a handy method, <code>GetNameInfo</code>, for the display name. It can fail on a certificate with an unusual field in its subject. Have a fallback that reads the common name from the subject itself, and test it with values that contain commas.</p>
+                <h3>"True" was not true</h3>
+                <p>A setting compared with <code>== "true"</code> silently ignores <code>True</code>. For a security switch that is a bad way to fail. Use <code>bool.TryParse</code>, and stop the app if the value makes no sense.</p>
+
+                <h2>"The hash is in there" is not verification</h2>
+                <p>It is tempting to search the returned signature for your hash and call it valid. That proves very little, because anyone can put your hash into a file. The signature must be checked with the key in its certificate:</p>
+                <pre><code>public static bool SignatureMatches(byte[] signedPdf, string field)
+{
+    var fields = new PdfReader(signedPdf).AcroFields;
+    if (!fields.SignatureCoversWholeDocument(field)) return false;
+
+    PdfDictionary sig = fields.GetSignatureDictionary(field);
+    PdfArray r = sig.GetAsArray(PdfName.BYTERANGE);
+    int a = r.GetAsNumber(0).IntValue, b = r.GetAsNumber(1).IntValue;
+    int c = r.GetAsNumber(2).IntValue, d = r.GetAsNumber(3).IntValue;
+
+    var content = new byte[b + d];
+    Buffer.BlockCopy(signedPdf, a, content, 0, b);
+    Buffer.BlockCopy(signedPdf, c, content, b, d);
+
+    var cms = new SignedCms(new ContentInfo(content), detached: true);
+    try
+    {
+        cms.Decode(sig.GetAsString(PdfName.CONTENTS).GetOriginalBytes());
+        cms.CheckSignature(verifySignatureOnly: true);
+        return true;
+    }
+    catch (CryptographicException) { return false; }
+}</code></pre>
+                <p>Notice the name. This answers one question: does this signature match these bytes? It accepts only the newest signature in the file, and it does not say who signed. Before you trust the result, also check:</p>
+                <ul>
+                    <li>the certificate leads to an authority you trust, and was valid at the time;</li>
+                    <li>it has not been revoked;</li>
+                    <li>the person in the certificate is the person you expected;</li>
+                    <li>the reply really came from the signing service, for a request you made, and has not been used before.</li>
+                </ul>
+                <p>If any of these cannot be checked, refuse the document. A "probably fine" signature is worse than none, because people will rely on it.</p>
+
+                <h2>How I tested this code</h2>
+                <p>I replaced the remote service with a small stand-in that receives only a hash and signs it with a throwaway key. On .NET 10 on Linux, I checked:</p>
+                <ul>
+                    <li>pages at all four rotations, with the box visible at the bottom right each time;</li>
+                    <li>a second signature on an already signed file, with both still valid;</li>
+                    <li>a file changed after signing, which was rejected;</li>
+                    <li>a signature made for a different hash, which was rejected.</li>
+                </ul>
+                <p>The separate tool <code>pdfsig</code> agreed on the valid files I gave it. It also reported an unknown issuer, which is correct for a throwaway key.</p>
+
+                <h2>Where to start</h2>
+                <p>Build the stand-in service on day one. You can then test every failure without waiting for a test account or a person to approve each try. Keep the signing logic in one class with no web code in it, so the website stays a thin layer around it.</p>
+                <p>Have you met a stranger PDF signing bug? Tell me in the comments. Please leave out names and real documents.</p>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>
