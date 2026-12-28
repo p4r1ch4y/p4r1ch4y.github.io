@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>SpendLens: a UPI expense tracker that stays offline - Subrata Choudhury</title>
+    <meta name="description" content="How SpendLens turns payment notifications into a private spending diary with no internet permission, and the small money bugs it had to solve.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/spendlens-offline-upi-tracker.html">
+    <meta property="og:title" content="SpendLens: a UPI expense tracker that stays offline">
+    <meta property="og:description" content="How SpendLens turns payment notifications into a private spending diary with no internet permission, and the small money bugs it had to solve.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/spendlens-offline-upi-tracker.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/social/spendlens-offline-upi-tracker.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SpendLens: a UPI expense tracker that stays offline">
+    <meta property="og:site_name" content="Subrata Choudhury">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@iamcsubrata">
+    <meta name="twitter:creator" content="@iamcsubrata">
+    <meta name="twitter:image" content="https://p4r1ch4y.github.io/assets/social/spendlens-offline-upi-tracker.png">
+    <meta name="twitter:image:alt" content="SpendLens: a UPI expense tracker that stays offline">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">SpendLens: a UPI expense tracker that stays offline</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 28, 2026</span> • <span>Category: Android / Privacy</span>
+                </div>
+
+                <p class="blog-post-tldr">TL;DR: SpendLens reads the payment notifications already on your Android phone and turns them into a private spending diary. It has no internet permission, so it has no way to upload your data. It is free, open source, and still an alpha.</p>
+
+                <p>A chai here, an auto there, a quick scan at the grocery shop. UPI made paying so easy that by the end of the month it is hard to say where the money went. The apps that promise to tell you usually want your bank messages on their server first.</p>
+                <p>I wanted the answer without that trade. So SpendLens is built around one rule: the app cannot go online.</p>
+
+                <h2>What "no internet" really means</h2>
+                <p>Every Android app has to declare the permissions it wants. SpendLens does not declare the internet permission, so Android will not let it open a connection. You do not have to trust my privacy policy for that. You can check the file you downloaded:</p>
+                <p><code>aapt2 dump badging SpendLens-standard-release.apk | grep uses-permission</code></p>
+                <p>There is no internet line in the output. Inside the app, a screen called "What this app can reach" reads the same list from Android and shows it to you. Your payments are kept in an encrypted database on the phone.</p>
+
+                <h2>A diary, not a dashboard</h2>
+                <p>Most money apps open with a pie chart. I do not recognise my life in a pie chart, but I do recognise my own Tuesday. So SpendLens opens on today and lists each day below it.</p>
+                <figure>
+                    <div class="shots">
+                        <img loading="lazy" decoding="async" width="1080" height="2460" src="../assets/projects/SpendLens_images/phoneScreenshots/1.png" alt="SpendLens home screen listing today's payments and earlier days">
+                        <img loading="lazy" decoding="async" width="1080" height="2460" src="../assets/projects/SpendLens_images/phoneScreenshots/4.png" alt="SpendLens insights with months, a budget and a breakdown by merchant">
+                    </div>
+                    <figcaption>Left: the day view. Right: months side by side, a budget and a breakdown. The payments shown are invented examples.</figcaption>
+                </figure>
+                <p>From there you can:</p>
+                <ul>
+                    <li><strong>Add a note or tag right from the notification.</strong> "₹10, Airtel Payments Bank" makes sense while you are stepping out of the auto. A week later it does not.</li>
+                    <li><strong>Split a bill.</strong> Your totals count only your share, and the app remembers who still owes you.</li>
+                    <li><strong>Set a budget with a pace mark.</strong> "₹4,120 of ₹8,000" looks fine until you notice it is only the 6th.</li>
+                    <li><strong>Tap any bar in a chart</strong> to see the exact payments behind it.</li>
+                </ul>
+
+                <h2>Reading messages is the hard part</h2>
+                <p>Every bank and payment app words its messages differently. My first idea, one rule per app, fails the moment an app changes a sentence. SpendLens looks at the shape of the message instead: an amount, a word like "paid" or "debited", and a name.</p>
+                <p>I tested the SMS reader on a backup of 4,103 messages from a real phone. Of the 652 that looked like payments, it captured 603, about 92%. Nearly all the other 49 were rightly refused: failed payments, bill reminders, one-time passwords and plain scams.</p>
+                <p>That refusal matters. "INR 605 will be debited" sounds like a payment, but no money has moved. A payment that never happened is worse in a diary than one that is missing, so about half of the SMS tests check that nothing gets recorded.</p>
+
+                <h2>Small bugs that cost real rupees</h2>
+                <p>Money apps are full of details that look trivial. These are three I got wrong, or nearly did:</p>
+                <ul>
+                    <li><strong>Two chais became one.</strong> Two payments of ₹45, a minute apart, looked like a duplicate, and one disappeared. Now a second notification from the same app counts as a second payment.</li>
+                    <li><strong>One payment became two.</strong> PhonePe sometimes repeats recent payments in a later summary. The app counted them again. Version 0.1.6 spots those summaries and marks the old double entries, without deleting anything.</li>
+                    <li><strong>The lost paisa.</strong> ₹1,000 split three ways is not 333.33 each. SpendLens stores money in whole paise and gives 333.34, 333.33 and 333.33, so the parts always add up.</li>
+                </ul>
+
+                <h2>Which version to install</h2>
+                <div class="table-scroll"><table>
+                    <tr><th>Build</th><th>What it reads</th><th>Choose it if</th></tr>
+                    <tr><td>Standard</td><td>Payment notifications</td><td>You want to start tracking from today. This suits most people.</td></tr>
+                    <tr><td>Full</td><td>Notifications and bank SMS</td><td>You also want to rebuild past months from the SMS already on your phone.</td></tr>
+                </table></div>
+                <p>Android will warn you during installation because the app reads notifications. The warning is fair: reading notifications is exactly what it does. On Android 13 and later you may also have to allow "restricted settings" first, and the app shows you where to tap.</p>
+
+                <h2>What is missing</h2>
+                <ul>
+                    <li><strong>There is no backup and restore yet.</strong> You can export a CSV file, but if you uninstall the app your diary is gone. Please do not make it your only record.</li>
+                    <li>It is Android only, version 8 or later.</li>
+                    <li>It is not on the Play Store or F-Droid yet. If you switch between download sources later, Android will make you uninstall first, so pick one and stay with it.</li>
+                    <li>Some banks will use a wording it has not seen. You can add those payments by hand.</li>
+                </ul>
+
+                <h2>Try it</h2>
+                <p>Download it from the <a href="https://github.com/p4r1ch4y/upi-analyser/releases" target="_blank" rel="noopener">releases page</a>, or look around the <a href="../SpendLens/">SpendLens page</a> first. If a payment is missed, tell me in the comments how the message was worded. Please change the numbers and names before you post it.</p>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>

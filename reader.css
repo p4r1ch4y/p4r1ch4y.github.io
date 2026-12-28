@@ -80,3 +80,16 @@ html[data-reader-font="serif"] .blog-container .blog-excerpt {
 /* On articles the Google Translate widget sits in the sheet's top-right corner; keep the toolbar clear of it. */
 .paper-content > .reader-tools,
 .content-wrapper > .reader-tools { margin-top: 3rem; }
+
+/* Screenshots in articles: phone shots sit side by side, wide shots fill the column. */
+.blog-post-body figure { margin: 2rem 0; }
+.blog-post-body figure img { display: block; width: 100%; height: auto; margin: 0; }
+.blog-post-body figcaption { margin-top: 0.75rem; font-family: var(--font-main, system-ui, sans-serif); font-size: 0.92rem; line-height: 1.5; color: var(--text-secondary, inherit); }
+.blog-post-body .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; max-width: 34rem; margin: 0 auto; }
+.blog-post-body ol { margin: 0 0 1.5rem 1.25rem; padding-left: 1rem; }
+.blog-post-body pre { overflow-x: auto; margin: 0 0 1.5rem; padding: 1rem 1.15rem; background: var(--paper-callout); border: 1px solid var(--border-color); border-radius: var(--radius-sm); }
+.blog-post-body pre code { padding: 0; background: none; font-size: 0.85rem; line-height: 1.6; overflow-wrap: normal; white-space: pre; }
+
+/* Embedded X posts. The quote shows as plain text until (or unless) X's own script replaces it. */
+.blog-post-body .x-post { max-width: 550px; min-height: 120px; margin: 0 auto 1.5rem; }
+.blog-post-body .x-post blockquote.twitter-tweet { margin: 0; padding: 1rem 1.15rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--paper-callout); }

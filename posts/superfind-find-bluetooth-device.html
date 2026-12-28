@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>How to find a lost Bluetooth device by its signal - Subrata Choudhury</title>
+    <meta name="description" content="Why Bluetooth distance numbers mislead, and how SuperFind guides you to a lost earbud or tag with an honest search area, offline.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/superfind-find-bluetooth-device.html">
+    <meta property="og:title" content="How to find a lost Bluetooth device by its signal">
+    <meta property="og:description" content="Why Bluetooth distance numbers mislead, and how SuperFind guides you to a lost earbud or tag with an honest search area, offline.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/superfind-find-bluetooth-device.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/social/superfind-find-bluetooth-device.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="How to find a lost Bluetooth device by its signal">
+    <meta property="og:site_name" content="Subrata Choudhury">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@iamcsubrata">
+    <meta name="twitter:creator" content="@iamcsubrata">
+    <meta name="twitter:image" content="https://p4r1ch4y.github.io/assets/social/superfind-find-bluetooth-device.png">
+    <meta name="twitter:image:alt" content="How to find a lost Bluetooth device by its signal">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">How to find a lost Bluetooth device by its signal</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 28, 2026</span> • <span>Category: Android / Rust</span>
+                </div>
+
+                <p class="blog-post-tldr">TL;DR: SuperFind helps you find a lost earbud, tag or speaker by listening to its Bluetooth signal. It draws the area where the device probably is and does not pretend to know the exact spot. It is free, the code is open, and the Android app has no internet permission.</p>
+
+                <p>You know the earbuds are somewhere in this room. A scanner app says they are "2.3 m away". You take a step, and now it says 6 m. You did not move four metres, so what is that number worth?</p>
+                <p>Not much, it turns out. SuperFind is my attempt at a better question: what can a phone honestly say about where a Bluetooth device is, and how can it guide you there anyway?</p>
+
+                <h2>The post that started it</h2>
+                <p>The idea is not mine, and I want to say that early. In August 2026 I came across <a href="https://x.com/un1c0rnioz/status/2084686552299634805" target="_blank" rel="noopener">a post on X by Ben Zhang</a>. Ben had lost a phone at the office, and Find My was disabled on it. So Ben used Claude to write a small meter for the phone's Bluetooth signal, and walked around watching the reading.</p>
+                <div class="x-post">
+                    <blockquote class="twitter-tweet" data-dnt="true" data-theme="light" data-conversation="none">
+                        <p lang="en" dir="ltr">Lost my phone at the office and spent 30 minutes turning the place over. Find My was disabled by MDM.<br><br>Out of ideas, I asked Claude how I could find it. It suggested tracking the Bluetooth signal strength, then wrote me a meter in about a minute.</p>
+                        Ben Zhang (@un1c0rnioz), <a href="https://x.com/un1c0rnioz/status/2084686552299634805">August 4, 2026</a>
+                    </blockquote>
+                </div>
+                <p>The result is <a href="https://github.com/ben-z/findphone" target="_blank" rel="noopener">findphone</a>, a command line tool for macOS. I loved the concept, and I was curious: could we build it for Android, and make it work on Linux too?</p>
+                <p>So we built SuperFind, and I shared the first version in <a href="https://x.com/iamcsubrata/status/2085011017130782722" target="_blank" rel="noopener">my own post</a> a day later. Both posts went viral. If you like SuperFind, please visit Ben's post and give findphone a star as well.</p>
+                <div class="x-post">
+                    <blockquote class="twitter-tweet" data-dnt="true" data-theme="light" data-conversation="none">
+                        <p lang="en" dir="ltr">findphone is great,<br><br>implemented similar in rust and kotlin for linux and android<br><br>lot of improvements to be done</p>
+                        parichay (@iamcsubrata), <a href="https://x.com/iamcsubrata/status/2085011017130782722">August 5, 2026</a>
+                    </blockquote>
+                </div>
+
+                <h2>Why the distance number lies</h2>
+                <p>A phone cannot measure distance to ordinary Bluetooth gadgets. It can only hear how loud they are, in a unit called dBm. The number is negative, and closer to zero means louder.</p>
+                <p>Turning loudness into metres needs two guesses: how loud the device is at one metre, and how quickly the room swallows the signal. Devices differ by more than 15 dB in how loud they transmit. If the app guesses 15 dB too loud, every distance reads about a third of the truth. Walls, metal and your own body bend the number further.</p>
+                <div class="table-scroll"><table>
+                    <tr><th>Signal</th><th>What it roughly means</th></tr>
+                    <tr><td>-45 dBm or higher</td><td>Within arm's reach</td></tr>
+                    <tr><td>Around -60 dBm</td><td>On the same table</td></tr>
+                    <tr><td>Around -72 dBm</td><td>In the same room</td></tr>
+                    <tr><td>Around -85 dBm</td><td>Far away, or behind something</td></tr>
+                </table></div>
+                <p>So treat a single reading as a hint. The useful part is how the reading changes while you move.</p>
+
+                <h2>Draw a ring, not a dot</h2>
+                <p>One reading tells you the device is somewhere on a ring around you. A second reading from another spot gives another ring, and the two usually cross in two places. A simple average would point at the empty floor between those crossings.</p>
+                <p>SuperFind keeps 2,048 guesses of where the device could be. Each new reading makes some guesses more likely and others less. As you walk, the guesses gather in one place. This method is called a particle filter.</p>
+                <p>The map then draws an area that should hold the device 95% of the time. If you have not moved yet, that area is huge, and the app says "not yet, walk a few steps" where other apps would show a distance.</p>
+                <figure>
+                    <div class="shots">
+                        <img loading="lazy" decoding="async" width="1080" height="2460" src="../assets/projects/SuperFind_images/android-2.png" alt="SuperFind radar with one lit sector showing the direction already swept">
+                        <img loading="lazy" decoding="async" width="1080" height="2460" src="../assets/projects/SuperFind_images/android-3.png" alt="SuperFind map showing a large orange area instead of a single point">
+                    </div>
+                    <figcaption>Left: the radar lights the directions you have already checked, so the dark part is where to turn next. Right: the map, with a large area because the phone had not moved yet.</figcaption>
+                </figure>
+
+                <h2>How to find something with it</h2>
+                <ol>
+                    <li><strong>Pick the device from the list.</strong> SuperFind describes devices by what they broadcast, such as "Soundcore Life Q20", because many addresses are random and keep changing.</li>
+                    <li><strong>Turn slowly on the spot.</strong> The radar fills in as you sweep.</li>
+                    <li><strong>Walk around a corner, not in a straight line.</strong> From a straight line, the device and its mirror image on the other side look exactly the same. Twenty steps around a corner beat two hundred straight ahead.</li>
+                    <li><strong>Turn on Sound or Buzz and look at the room.</strong> The clicks get faster as you get closer, like a metal detector. Slow clicks mean far away. Silence means there is no signal at all.</li>
+                </ol>
+                <p>If you want better distances, hold a device in the list to calibrate it. You place it at 1, 2, 4 and 8 metres, and SuperFind works out how loud that device really is. If the result looks physically impossible, the app throws it away and tells you.</p>
+
+                <h2>What it knows about you</h2>
+                <p>The Android app has no internet permission, so it has no way to upload what it hears. On Android 12 and later it does not ask for location either. Android 6 to 11 will not scan for Bluetooth without the location permission, so on those versions you will see that request.</p>
+                <p>Other people's changing addresses are kept only while the app is running and are never saved.</p>
+
+                <h2>One core, two apps</h2>
+                <p>The maths lives in a small Rust library with no outside dependencies. The Android app and a Linux command line tool both use it. A laptop has no step counter, so on Linux you type your steps. That sounds clumsy, but it is great for testing: I know exactly how far I "walked", so any error belongs to the maths.</p>
+                <figure>
+                    <img loading="lazy" decoding="async" width="943" height="732" src="../assets/projects/SuperFind_images/cli-hunt.png" alt="SuperFind on the Linux command line in hunt mode, with a large signal reading">
+                    <figcaption>Hunt mode on Linux. The reading is large enough to see from across the room.</figcaption>
+                </figure>
+                <p>SuperFind owes findphone more than the idea. The big meter you watch while walking comes from there, and so does the "within reach, same table, same room" scale in the table above. It is also refreshingly honest about its own numbers, which set the tone for this project. Two of the bugs findphone ran into are now tests in SuperFind, so they cannot come back here.</p>
+
+                <h2>What it cannot do yet</h2>
+                <ul>
+                    <li>It cannot find a device that is switched off or has a flat battery. No signal means nothing to follow.</li>
+                    <li>It does not join the Google or Apple finding networks, so it only works within Bluetooth range.</li>
+                    <li>I have checked the Android app on one phone, a Moto G40 Fusion. Other phones should work, but I have not proved it.</li>
+                    <li>The app is an early release and is signed with a test key, so Android will warn you when you install it.</li>
+                    <li>There is no Windows, macOS or iPhone version.</li>
+                </ul>
+
+                <h2>Try it</h2>
+                <p>Get the APK or the Linux tool from the <a href="https://github.com/p4r1ch4y/superfind/releases" target="_blank" rel="noopener">releases page</a>, or see more screenshots on the <a href="../SuperFind/">SuperFind page</a>. If it finds something for you, or sends you to the wrong corner, tell me in the comments. The wrong corners are the more useful reports.</p>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="https://platform.twitter.com/widgets.js" charset="utf-8" async></script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>

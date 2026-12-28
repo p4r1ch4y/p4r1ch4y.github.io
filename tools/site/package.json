@@ -1,0 +1,25 @@
+{
+  "name": "site-tools",
+  "private": true,
+  "type": "module",
+  "description": "Card, QR and post helpers for p4r1ch4y.github.io. Not part of the published site.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "cards": "node cards.mjs sync",
+    "check": "node cards.mjs check",
+    "contact": "node cards.mjs contact",
+    "qr": "node cards.mjs qr",
+    "info": "node cards.mjs info",
+    "new-post": "node new-post.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/playfair-display": "5.3.1",
+    "@resvg/resvg-js": "2.6.2",
+    "jsqr": "1.4.0",
+    "qrcode": "1.5.4",
+    "satori": "0.67.1"
+  }
+}
