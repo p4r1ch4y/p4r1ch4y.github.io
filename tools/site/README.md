@@ -42,6 +42,12 @@ The groups on the blog page are the `<section class="topic">` blocks in `blog.ht
 `<article>` to another section. To add a topic, copy a section, give it a new `id` and `data-topic`, and add a colour
 for it in `blog-topics.css`. The overview at the top and the counts are built from these sections by `blog-topics.js`.
 
+## Featured article
+
+The Writing section of `portfolio.html` shows the post named in `data-featured` on `<div id="topics">` in `blog.html`.
+Change that name to feature another post. The home page shows the newest post, and picks the featured one when several
+share the newest date. Both are filled by `latest-post.js`.
+
 ## Change your details
 
 Your email, links and QR address are in `CONTACT` in `cards.config.mjs`. Run `npm run cards` afterwards.
