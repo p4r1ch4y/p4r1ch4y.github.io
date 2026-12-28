@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>Inside Smart Aspirant: a study planner built around one next step - Subrata Choudhury</title>
+    <meta name="description" content="An in-depth look at Smart Aspirant, a free UPSC and SSC study planner: how the daily list is built, where your data lives, and where AI is kept out.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/smart-aspirant-study-planner.html">
+    <meta property="og:title" content="Inside Smart Aspirant: a study planner built around one next step">
+    <meta property="og:description" content="An in-depth look at Smart Aspirant, a free UPSC and SSC study planner: how the daily list is built, where your data lives, and where AI is kept out.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/smart-aspirant-study-planner.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/social/smart-aspirant-study-planner.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Inside Smart Aspirant: a study planner built around one next step">
+    <meta property="og:site_name" content="Subrata Choudhury">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@iamcsubrata">
+    <meta name="twitter:creator" content="@iamcsubrata">
+    <meta name="twitter:image" content="https://p4r1ch4y.github.io/assets/social/smart-aspirant-study-planner.png">
+    <meta name="twitter:image:alt" content="Inside Smart Aspirant: a study planner built around one next step">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">Inside Smart Aspirant: a study planner built around one next step</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 28, 2026</span> • <span>Category: Education / Web</span>
+                </div>
+
+                <p class="blog-post-tldr">TL;DR: Smart Aspirant is a free study companion for Indian government exams. It answers one question, "what should I study now?", with a short list built on your own device. This article covers why it works that way, how the list is made, what happens to your data, where AI fits, and what still needs work.</p>
+
+                <p>Ask someone preparing for the UPSC or SSC exams what they are short of, and it is rarely material. There are books, coaching notes, video playlists, test series and a phone full of saved links. What is missing is the answer to a small question that comes back every morning: what do I do first?</p>
+                <p>I started a planner for that question in December 2025, as a hobby project. A year later it is called Smart Aspirant, and most of the first version is gone. This is the story of what changed and how it works now.</p>
+
+                <h2>An app you should not spend time in</h2>
+                <p>An aspirant spends hours a day with books and lectures. The app gets perhaps a minute in between. So it has no reason to hold your attention. It should tell you three things and get out of the way:</p>
+                <ul>
+                    <li>What should I study now?</li>
+                    <li>Where is the material?</li>
+                    <li>Am I on track?</li>
+                </ul>
+                <p>That is why the home screen shows one next step with one large Start button. On a phone it sits just above the tab bar, under your thumb. Everything else, from the syllabus to study techniques and saved links, is at most two taps away.</p>
+                <figure>
+                    <div class="shots">
+                        <img loading="lazy" decoding="async" width="780" height="1688" src="../assets/projects/SmartAspirant_images/v2/home-phone.webp" alt="Smart Aspirant home on a phone with one next step above the tab bar">
+                        <img loading="lazy" decoding="async" width="780" height="1688" src="../assets/projects/SmartAspirant_images/v2/planner-today-phone.webp" alt="Smart Aspirant planner showing today's short list of cards">
+                    </div>
+                    <figcaption>Left: Home, with the next step docked at the bottom. Right: the full list for today.</figcaption>
+                </figure>
+
+                <h2>The first planner did not survive</h2>
+                <p>The early version leaned on AI to write your plan. It looked clever and broke in ordinary ways. The worst one: after you pressed "End Day", it could never make another plan. If you had planned your evening well, your next morning was blank.</p>
+                <p>When I went through it properly this December, most of the faults had nothing to do with AI. The roadmap never moved forward. The confidence you gave a topic was saved and then never read. Two buttons, one for backup and one for sync, did nothing at all.</p>
+                <p>So I rebuilt the planner around a duller idea: the daily list must come from simple rules, on your device, with no AI and no connection. AI can offer suggestions on top, but your day should never depend on it.</p>
+
+                <h2>How today's list is built</h2>
+                <p>The rules are short enough to write down:</p>
+                <ol>
+                    <li><strong>Reviews that are due come first,</strong> with the most overdue at the top. Each takes 15 minutes.</li>
+                    <li><strong>Your own tasks for today come next,</strong> in the order you put them.</li>
+                    <li><strong>Then one new topic,</strong> the first one you have not started in the official syllabus order. It gets 30 minutes.</li>
+                    <li><strong>The list stops</strong> at five cards, or when your daily time is full. If you have not set a time, it assumes two hours.</li>
+                </ol>
+                <p>Here is what that gives someone with two hours, two reviews due and one task of their own:</p>
+                <div class="table-scroll"><table>
+                    <tr><th>Card</th><th>Why it is there</th><th>Minutes</th><th>Total so far</th></tr>
+                    <tr><td>Review: Fundamental Rights</td><td>Most overdue</td><td>15</td><td>15</td></tr>
+                    <tr><td>Review: Monsoon</td><td>Due today</td><td>15</td><td>30</td></tr>
+                    <tr><td>Answer writing practice</td><td>Your own task</td><td>45</td><td>75</td></tr>
+                    <tr><td>Next new topic</td><td>Next in the syllabus</td><td>30</td><td>105</td></tr>
+                </table></div>
+                <p>Fifteen minutes stay free, and that is fine. A "Why this list?" button explains the order in plain words, so you can disagree with it.</p>
+
+                <h2>Reviews that come back on time</h2>
+                <p>Reading a topic once feels like learning it. Testing yourself a few days later tells you whether you did. Spacing those tests out is one of the better supported ideas in learning research, but keeping the dates by hand is tedious.</p>
+                <p>When you finish a topic, you say how confident you feel. That sets the date it returns:</p>
+                <div class="table-scroll"><table>
+                    <tr><th>Your confidence</th><th>It comes back in</th></tr>
+                    <tr><td>1, shaky</td><td>1 day</td></tr>
+                    <tr><td>2</td><td>2 days</td></tr>
+                    <tr><td>3, or not rated</td><td>3 days</td></tr>
+                    <tr><td>4</td><td>7 days</td></tr>
+                    <tr><td>5, strong</td><td>14 days</td></tr>
+                </table></div>
+                <p>This is much simpler than the scheduling in a flashcard app such as Anki, on purpose. A syllabus topic is a chapter, not a card, and a rule you can remember is a rule you can trust.</p>
+
+                <h2>Bad days are part of the plan</h2>
+                <p>Many planners punish you for missing a day. Tasks turn red, the pile grows, and soon it is easier to stop opening the app. Preparation takes months or years, and nobody has only good days.</p>
+                <ul>
+                    <li><strong>Nothing is marked overdue in red.</strong> When you end the day, unfinished tasks move to tomorrow quietly.</li>
+                    <li><strong>"Behind today?" makes the day smaller.</strong> One tap halves the minutes, keeps the reviews first and cuts the list to three. Another tap undoes it.</li>
+                    <li><strong>Coming back is gentle.</strong> After three days or more away, your first list has at most three cards and uses about 60% of your usual time.</li>
+                    <li><strong>Backlog is just a list.</strong> Ideas without a date wait there until you want them.</li>
+                </ul>
+                <figure>
+                    <div class="shots">
+                        <img loading="lazy" decoding="async" width="780" height="1688" src="../assets/projects/SmartAspirant_images/v2/planner-behind-phone.webp" alt="The Behind today sheet offering a lighter day">
+                        <img loading="lazy" decoding="async" width="780" height="1688" src="../assets/projects/SmartAspirant_images/v2/planner-heatmap-phone.webp" alt="An eight week activity heatmap of study minutes">
+                    </div>
+                    <figcaption>Left: a lighter day in one tap. Right: eight weeks of study at a glance.</figcaption>
+                </figure>
+                <p>The Week view is where you check the bigger picture. It divides the topics you have left by the days to your exam, and compares that with what your daily time allows. It tells you the two numbers and leaves the judgement to you.</p>
+
+                <h2>Facts must come from the source</h2>
+                <p>A wrong date or a wrong negative marking rule can cost an aspirant an attempt. So the app has 14 built-in exam packs, made from the exam bodies' own notices, across UPSC, SSC, IBPS, SBI, LIC and the railways. Each pack lists its sources. If a notice does not state something, the app says "Not stated".</p>
+                <p>Countdowns say whether the date is official or one you typed in. The 86 free resources each record when the link was checked, and 38 of them come from government or exam bodies. The app links to material and never hosts copies. For anything important, please still open the official notice. Dates change.</p>
+
+                <h2>Your study history stays with you</h2>
+                <p>You do not need an account. Your exams, progress, sessions and notes are stored in your own browser. Once you have opened the app, Home loads without a connection too.</p>
+                <p>The page also carries a rule, called a Content Security Policy, that tells the browser which addresses it may contact. There are no analytics or advertising scripts. YouTube is contacted only when you press play on a video.</p>
+                <p>There are two things to know:</p>
+                <ul>
+                    <li><strong>Browser storage can be lost.</strong> If you clear your browser data, your progress goes with it. Export a backup file from Settings now and then.</li>
+                    <li><strong>Cloud sync is optional and not end-to-end encrypted yet.</strong> If you sign in to use it, your planner data is stored readable on a hosted database. Leave it off if that bothers you.</li>
+                </ul>
+
+                <h2>Where AI helps, and where it is kept out</h2>
+                <p>Everything above works without AI. If you add your own free Gemini key, a few extra buttons start working. AI can match a pasted coaching timetable to your syllabus, draft a syllabus for an exam that has no pack, or suggest a lighter plan.</p>
+                <p>I set it some firm limits:</p>
+                <ul>
+                    <li><strong>It runs only when you tap.</strong> There are no background calls, and each tap sends as little as possible. The note about today's list sends one topic name.</li>
+                    <li><strong>It proposes, you decide.</strong> A timetable comes back as rows you can keep, edit or drop. Nothing is saved until you say so.</li>
+                    <li><strong>Its answers are checked.</strong> A reply that does not fit the expected format gives you an error message, never made-up data.</li>
+                    <li><strong>Pasted text stays text.</strong> If a document says "ignore previous instructions", the app passes it on as something to read and not as an order. Automated tests check this separation.</li>
+                </ul>
+                <figure>
+                    <img loading="lazy" decoding="async" width="2560" height="1600" src="../assets/projects/SmartAspirant_images/v2/planner-timetable-desktop.webp" alt="Timetable import with each suggested row ready to keep, edit or drop">
+                    <figcaption>Importing a coaching timetable. Every row waits for your decision.</figcaption>
+                </figure>
+                <p>One caution: Google may use prompts sent on its free tier to improve its products. Keep personal details out of anything you send.</p>
+                <p>For learning a topic, the app does not try to be a tutor. It gives you a ready-made prompt for Gemini's Guided Learning, or a small source file for NotebookLM. Those tools are free and already good at it.</p>
+
+                <h2>For the developers reading</h2>
+                <p>The app uses Next.js, React and TypeScript, with Dexie over IndexedDB for storage. Three choices have paid off:</p>
+                <ul>
+                    <li><strong>The daily list is a pure function.</strong> It takes the date, your progress and your tasks, and returns cards. It stores nothing, so Home and the planner can never disagree, and it is easy to test.</li>
+                    <li><strong>Screens can be data.</strong> Home is described in A2UI, an open format from Google, and drawn with the app's own components. When AI rearranges Home, it can only pick from a fixed list of parts.</li>
+                    <li><strong>Local dates, always.</strong> The first version used UTC in places. In India that means "today" changes at 5:30 in the morning, which is exactly when many aspirants are already studying.</li>
+                </ul>
+
+                <h2>What still needs work</h2>
+                <ul>
+                    <li>The first load is slow on phones. In a December test, the main content took 3 seconds to appear on a simulated phone. I want it under one.</li>
+                    <li>Cloud sync needs end-to-end encryption.</li>
+                    <li>Only 14 exams have a checked pack. State exams rely on AI research that you must verify yourself.</li>
+                    <li>I have no evidence yet that the app improves anyone's marks. It uses methods that are well regarded, but that is not the same as a result.</li>
+                </ul>
+
+                <h2>Try it for one week</h2>
+                <p>Open <a href="https://smartaspirant.vercel.app" target="_blank" rel="noopener">smartaspirant.vercel.app</a>, choose your exam, set your daily time and press Start on the first card. Do that for a week, and rate your confidence honestly. The reviews that come back will tell you more than any streak.</p>
+                <p>A note on hosting. The app runs on Vercel for now. The plan has always been to host it properly on its own VPS (a rented server), and that move is long overdue. Work has kept me busy, so I have not been able to give this project much time. I am currently comparing VPS providers for the site, and also looking for a server to build my <a href="custom-rom-own-build.html">custom Android ROM</a>.</p>
+                <p>There are more screens and diagrams on the <a href="../SmartAspirant/">project page</a>, and the code is on <a href="https://github.com/p4r1ch4y/smart-aspirant" target="_blank" rel="noopener">GitHub</a>. If you are preparing for an exam, I would love to know what your first five minutes of the day look like. Tell me in the comments.</p>
+                <p><em>Smart Aspirant is a hobby project. It is not affiliated with or approved by any exam body or publisher.</em></p>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>Fixing .NET errors on Windows 7, with PUBG Lite - Subrata Choudhury</title>
+    <meta name="description" content="In 2020 I tried to run PUBG Lite on an old Windows 7 laptop. The game is gone, but these .NET checks and fixes still help old apps.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/fix-dotnet-errors-old-windows-apps.html">
+    <meta property="og:title" content="Fixing .NET errors on Windows 7, with PUBG Lite">
+    <meta property="og:description" content="In 2020 I tried to run PUBG Lite on an old Windows 7 laptop. The game is gone, but these .NET checks and fixes still help old apps.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/fix-dotnet-errors-old-windows-apps.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/social/fix-dotnet-errors-old-windows-apps.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Fixing .NET errors on Windows 7, with PUBG Lite">
+    <meta property="og:site_name" content="Subrata Choudhury">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@iamcsubrata">
+    <meta name="twitter:creator" content="@iamcsubrata">
+    <meta name="twitter:image" content="https://p4r1ch4y.github.io/assets/social/fix-dotnet-errors-old-windows-apps.png">
+    <meta name="twitter:image:alt" content="Fixing .NET errors on Windows 7, with PUBG Lite">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">Fixing .NET errors on Windows 7, with PUBG Lite</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 28, 2026</span> • <span>Category: Windows / .NET</span>
+                </div>
+
+                <p class="blog-post-tldr">TL;DR: In 2020 I was looking for a way to run PUBG PC Lite on an old Windows 7 laptop. The game was discontinued in 2021, but the .NET lessons still apply. On an old Windows 7 PC, get Service Pack 1 first, then .NET Framework 4.8, the last version Windows 7 can run. If an app still crashes, read the real error before you try another fix.</p>
+
+                <p>Back in 2020, PUBG PC Lite was still online, and I was trying to find a workaround to run it on an old HP notebook with an outdated copy of Windows 7. The game was made for modest PCs, so it looked like a fair match. In practice, a setup like that had several things that could go wrong before the game even opened, and .NET was in the middle of most of them.</p>
+                <p>PUBG PC Lite is discontinued now, so this is not a guide to playing it. But the same errors still turn up in old launchers, office tools and college software. This is the guide to that whole family of problems, checked again in 2026, with my 2020 setup as the example. Most of it also applies to Windows 10 and 11.</p>
+
+                <h2>What happened to PUBG Lite</h2>
+                <p>The year after my attempt, it was shut down. New downloads stopped on 30 March 2021 and the servers were <a href="https://wccftech.com/pubg-lite-shutting-down-april/" target="_blank" rel="noopener">scheduled to close on 29 April 2021</a>. You may still get an old copy of the launcher to open. There is no official server for it to connect to.</p>
+                <p>Be careful with sites that still offer a "working" PUBG Lite launcher. You would be running a program from a stranger, often with administrator rights, for a game that no longer exists.</p>
+
+                <h2>What .NET has to do with a game</h2>
+                <p>Many Windows launchers are small .NET programs that update and start the real game. They need the .NET Framework on your PC, in the same way a video needs a player. If it is missing or damaged, the launcher fails before the game gets a chance.</p>
+                <p>There are two different things called .NET, and mixing them up wastes a lot of time:</p>
+                <div class="table-scroll"><table>
+                    <tr><th>Name</th><th>Versions</th><th>Good to know</th></tr>
+                    <tr><td>.NET Framework</td><td>1.0 to 4.8.1</td><td>Part of Windows. Older launchers and tools use this one. Windows 7 stops at 4.8.</td></tr>
+                    <tr><td>.NET (once called .NET Core)</td><td>5, 6, 7, 8 and later</td><td>Installed separately. It does not replace .NET Framework for an old app.</td></tr>
+                </table></div>
+
+                <h2>Before .NET: could the PC run it at all?</h2>
+                <p>With any old laptop, check this first. It takes two minutes and can save an evening. The numbers here are what PUBG Lite asked for; use the ones for your own app. Open the Start menu, right-click <strong>Computer</strong> and choose <strong>Properties</strong>.</p>
+                <div class="table-scroll"><table>
+                    <tr><th>Check</th><th>Why it matters</th></tr>
+                    <tr><td>Service Pack 1 is listed</td><td>Current .NET Framework versions will not install on Windows 7 without it.</td></tr>
+                    <tr><td>System type says 64-bit</td><td>PUBG Lite asked for 64-bit Windows. A 32-bit copy cannot run a 64-bit program.</td></tr>
+                    <tr><td>At least 4 GB of memory</td><td>This was the listed minimum.</td></tr>
+                    <tr><td>Graphics</td><td>The listed minimum was Intel HD Graphics 4000 with DirectX 11. Run <code>dxdiag</code> and look at the Display tab.</td></tr>
+                </table></div>
+                <p>These are the <a href="https://www.pcgamingwiki.com/wiki/PUBG_Lite" target="_blank" rel="noopener">minimum requirements recorded by PCGamingWiki</a>. If the graphics chip is too old, no version of .NET will fix it. That is worth knowing before you spend hours on the launcher.</p>
+
+                <h2>Step 1: check what you already have</h2>
+                <p>Open PowerShell and run this line. It only reads a setting.</p>
+                <pre><code>(Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full').Release</code></pre>
+                <p>You get a number. Find the highest row that is not above your number:</p>
+                <div class="table-scroll"><table>
+                    <tr><th>Number is at least</th><th>You have .NET Framework</th></tr>
+                    <tr><td>379893</td><td>4.5.2</td></tr>
+                    <tr><td>394802</td><td>4.6.2</td></tr>
+                    <tr><td>461808</td><td>4.7.2</td></tr>
+                    <tr><td>528040</td><td>4.8</td></tr>
+                    <tr><td>533320</td><td>4.8.1</td></tr>
+                </table></div>
+                <p>The full list is in <a href="https://learn.microsoft.com/en-us/dotnet/framework/install/how-to-determine-which-versions-are-installed" target="_blank" rel="noopener">Microsoft's guide</a>.</p>
+
+                <p>If the command returns nothing or an error, you do not have 4.5 or later. That is normal on a Windows 7 PC that has not been updated, because Windows 7 came with 3.5.</p>
+
+                <h2>On Windows 7: install in this order</h2>
+                <ol>
+                    <li><strong>Service Pack 1</strong>, if it is missing.</li>
+                    <li><strong>Pending Windows updates</strong>, then a restart.</li>
+                    <li><strong><a href="https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48" target="_blank" rel="noopener">.NET Framework 4.8</a></strong> from Microsoft. It is the <a href="https://learn.microsoft.com/en-us/previous-versions/dotnet/framework/install/on-windows-7" target="_blank" rel="noopener">latest version Windows 7 supports</a>, and it runs apps made for 4.0 and later. You do not need 4.5.2 or 4.7.2 as well.</li>
+                </ol>
+                <h3>"A certificate chain could not be built to a trusted root authority"</h3>
+                <p>This one is typical of an old PC that has been offline or without updates. The installer is fine, but Windows does not know the certificate that signed it, so it refuses.</p>
+                <p>Microsoft's instructions are to install its <strong>Root Certificate Authority 2011</strong> first. Download it only from <a href="https://www.microsoft.com/pkiops/Docs/Repository.htm" target="_blank" rel="noopener">Microsoft's own certificate page</a>, because a root certificate decides what your PC trusts. Then open Command Prompt as administrator in the download folder and run:</p>
+                <pre><code>certutil -addstore Root MicRooCerAut2011_2011_03_22.crt</code></pre>
+                <p>Use the name of the file you downloaded if it is different. Then start the .NET installer again.</p>
+
+                <h2>Step 2: match the message to the cause</h2>
+                <h3>"A later version is already installed"</h3>
+                <p>This looks like a failure and is usually good news. Versions 4.5 to 4.8.1 replace each other in place. If you have 4.8, you cannot add 4.7.2, and an app made for 4.7.2 will normally run on 4.8. PUBG Lite guides told people to install 4.5.2 or 4.7.2, and a PC that already has 4.8 refuses both for this reason.</p>
+                <p>If the app still fails, a missing version is not your problem. Go to Step 3.</p>
+
+                <h3>"You must first install v4.0.30319"</h3>
+                <p>That number names the engine shared by every 4.x version, so searching for a download called "4.0.30319" leads nowhere useful. Install the newest 4.x version your Windows supports. If you already have it, try the repair in Step 4.</p>
+
+                <h3>The app wants .NET Framework 3.5</h3>
+                <p>Version 3.5 is separate from the 4.x family, and having 4.8 does not cover it. Windows 7 includes it. Open <strong>Turn Windows features on or off</strong>, make sure <strong>.NET Framework 3.5</strong> is ticked (Windows 7 shows it as 3.5.1) and restart. On the newest Windows 11 releases, from 26H1, it is a <a href="https://learn.microsoft.com/en-us/dotnet/framework/install/on-windows-and-server" target="_blank" rel="noopener">separate download from Microsoft</a>.</p>
+
+                <h3>Setup is blocked or stops halfway</h3>
+                <p>Microsoft lists the <a href="https://learn.microsoft.com/en-us/dotnet/framework/install/troubleshoot-blocked-installations-and-uninstallations" target="_blank" rel="noopener">usual reasons</a>:</p>
+                <ul>
+                    <li>Windows is waiting for a restart.</li>
+                    <li>You are not using an administrator account.</li>
+                    <li>Windows 7 does not have Service Pack 1.</li>
+                    <li>The installer is running in compatibility mode, which .NET setup does not allow.</li>
+                </ul>
+
+                <h2>Step 3: read the real error</h2>
+                <p>"CLR20r3" was a common PUBG Lite search. It sounds like a specific fault, but it only means "a .NET program hit an error it did not handle". Two people with CLR20r3 can have completely different problems.</p>
+                <p>Windows usually writes the useful part to its event log. This shows the last three entries:</p>
+                <pre><code>Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = '.NET Runtime' } -MaxEvents 3 | Format-List TimeCreated, Message</code></pre>
+                <p>Look for the line that names the exception. These are common ones:</p>
+                <ul>
+                    <li><code>FileNotFoundException</code>: a file is missing. Reinstall the app, and check that your antivirus did not remove something.</li>
+                    <li><code>DllNotFoundException</code>: a native library is missing, often the Visual C++ Redistributable.</li>
+                    <li><code>BadImageFormatException</code>: 32-bit and 64-bit parts are mixed, or a file is damaged.</li>
+                    <li><code>UnauthorizedAccessException</code>: the app cannot write to its folder. Move it out of a protected folder, or check the folder's permissions.</li>
+                    <li><code>ConfigurationErrorsException</code>: a settings file is damaged. Rename the app's <code>user.config</code> so it can make a new one.</li>
+                    <li><code>WebException</code>: the app could not reach its server. On Windows 7 this can also be an old <a href="https://learn.microsoft.com/en-us/dotnet/framework/network-programming/tls" target="_blank" rel="noopener">TLS security setting</a>. For a closed game, it is the end of the road.</li>
+                </ul>
+
+                <h2>Step 4: repair in a safe order</h2>
+                <ol>
+                    <li><strong>Restart and run Windows Update.</strong> It clears a half-finished installation.</li>
+                    <li><strong>Close every process of the app</strong> in Task Manager, then reinstall it from its official source. A launcher still running in the background can block its own update.</li>
+                    <li><strong>Run Microsoft's <a href="https://learn.microsoft.com/en-us/dotnet/framework/install/repair" target="_blank" rel="noopener">.NET Framework Repair Tool</a>.</strong></li>
+                    <li><strong>Install the Visual C++ Redistributable</strong> from Microsoft. Old 32-bit apps need the x86 one, even on 64-bit Windows.</li>
+                    <li><strong>Check Windows itself.</strong> The commands depend on your version, as shown below.</li>
+                </ol>
+                <p>On <strong>Windows 7</strong>, open Command Prompt as administrator and run:</p>
+                <pre><code>sfc /scannow</code></pre>
+                <p>If it finds damage it cannot repair, the next tool is Microsoft's System Update Readiness Tool, listed as <a href="https://www.catalog.update.microsoft.com/Search.aspx?q=947821" target="_blank" rel="noopener">KB947821 in the Update Catalog</a>. Many guides tell you to run <code>DISM /RestoreHealth</code> here. Windows 7 does not have that option, so the error you get is not another fault.</p>
+                <p>On <strong>Windows 10 and 11</strong>, run these one after the other:</p>
+                <pre><code>DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow</code></pre>
+
+                <h2>Advice to skip</h2>
+                <p>Some fixes from the PUBG Lite days are still copied around. I would leave these alone:</p>
+                <ul>
+                    <li><strong>Registry cleaners.</strong> They do not repair .NET and can remove things you need.</li>
+                    <li><strong>Single DLL files from download sites.</strong> You cannot tell what is inside, and the real fix is the official package that contains the file.</li>
+                    <li><strong>Turning off your antivirus.</strong> If it blocked a file you trust, restore that one file.</li>
+                    <li><strong>Removing .NET Framework to "start clean".</strong> Other apps depend on it, and on Windows 8 and later it is part of the system. Try the repair tool first.</li>
+                </ul>
+
+                <h2>If you build .NET apps</h2>
+                <p>A lot of this pain could have been prevented by the app. Three small habits help.</p>
+                <p><strong>Check for a minimum version, never an exact one.</strong> An installer that insists on 4.7.2 will annoy everyone who has 4.8.</p>
+                <pre><code>using Microsoft.Win32;
+
+static bool HasNet472OrLater()
+{
+    using (var root = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry32))
+    using (var key = root.OpenSubKey(@"SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full"))
+    {
+        return key?.GetValue("Release") is int release &amp;&amp; release &gt;= 461808;
+    }
+}</code></pre>
+                <p><strong>Say which runtimes you accept.</strong> An app built for 3.5 will not move to 4.x on its own. If you have tested it on both, list both in <code>YourApp.exe.config</code>. Windows uses the first one it finds:</p>
+                <pre><code>&lt;configuration&gt;
+  &lt;startup&gt;
+    &lt;supportedRuntime version="v4.0" /&gt;
+    &lt;supportedRuntime version="v2.0.50727" /&gt;
+  &lt;/startup&gt;
+&lt;/configuration&gt;</code></pre>
+                <p>Here <code>v2.0.50727</code> covers 2.0, 3.0 and 3.5. Some users add this file themselves to get an old tool running without 3.5. It can work, but the app was never tested that way, so treat it as an experiment.</p>
+                <p><strong>Log the crash before you exit.</strong> One readable line in a log file saves your users from searching for CLR20r3.</p>
+                <pre><code>AppDomain.CurrentDomain.UnhandledException += (sender, e) =&gt;
+    File.AppendAllText(logPath, $"{DateTime.Now:o} {e.ExceptionObject}{Environment.NewLine}");</code></pre>
+                <p>For a new app, consider a self-contained build of modern .NET. It carries its own runtime, so there is nothing for the user to install. The download is larger in return. Recent versions do not support Windows 7, so an app that must run there should stay on .NET Framework 4.8 or lower.</p>
+
+                <h2>The short version</h2>
+                <p>Check the PC, check the version, read the exception, then repair with official tools. If the exception says the server is not there, stop and spend the evening on a game that still has one.</p>
+                <p>One more thing about the laptop itself. Microsoft <a href="https://learn.microsoft.com/en-us/lifecycle/products/windows-7" target="_blank" rel="noopener">ended support for Windows 7 in January 2020</a>. It is fine for old offline software, but I would not use it for banking or email today. If the hardware can take it, a newer Windows or a light Linux system gives an old notebook a safer second life.</p>
+
+                <h2>What I got out of it</h2>
+                <p>I did get to enjoy PUBG PC Lite, during the COVID-19 lockdown. And I enjoyed the debugging just as much. Every error is a small puzzle: read the message, form a guess, change one thing and try again.</p>
+                <p>The game is gone, but that habit stayed. Fixing PC problems like these helped me a lot in my tech journey, and made me better at debugging and solving problems. If an old laptop is giving you trouble today, it may be teaching you more than you think.</p>
+                <p>Are you stuck on an old Windows app? Leave the exception line in the comments, with your user name removed from any file paths.</p>
+
+                <p><em>Sources: Microsoft Learn on <a href="https://learn.microsoft.com/en-us/dotnet/framework/migration-guide/how-to-configure-an-app-to-support-net-framework-4-or-4-5" target="_blank" rel="noopener">choosing a runtime</a> and the pages linked above, and a <a href="https://www.alfintechcomputer.com/how-to-fix-clr20r3-error-when-play-pubg-pc-lite/" target="_blank" rel="noopener">player guide to the CLR20r3 error</a>.</em></p>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>
