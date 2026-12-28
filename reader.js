@@ -97,7 +97,8 @@
 
     // Article search (listing)
     if (grid) {
-        var cards = Array.prototype.slice.call(grid.querySelectorAll('.blog-card'));
+        var list = document.getElementById('topics') || grid;
+        var cards = Array.prototype.slice.call(list.querySelectorAll('.blog-card'));
         var wrap = document.createElement('div');
         wrap.className = 'reader-search-wrap';
         wrap.innerHTML = '<input id="reader-q" class="reader-search" type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off">';
@@ -105,8 +106,8 @@
         none.className = 'reader-none reader-hide';
         none.setAttribute('role', 'status');
         none.textContent = 'No articles match. Try a shorter word.';
-        grid.parentNode.insertBefore(wrap, grid);
-        grid.parentNode.insertBefore(none, grid.nextSibling);
+        list.parentNode.insertBefore(wrap, list.parentNode.querySelector('.topic-board') || list);
+        list.parentNode.insertBefore(none, list.nextSibling);
         var q = wrap.querySelector('input');
         function filter() {
             var needle = q.value.trim().toLowerCase(), shown = 0;
@@ -115,6 +116,11 @@
                 c.classList.toggle('reader-hide', !hit);
                 if (hit) shown++;
             });
+            // A topic with no match disappears; the overview makes no sense while searching
+            document.querySelectorAll('.topic').forEach(function (t) {
+                t.classList.toggle('reader-hide', !t.querySelector('.blog-card:not(.reader-hide)'));
+            });
+            document.querySelectorAll('.topic-board').forEach(function (b) { b.classList.toggle('reader-hide', !!needle); });
             none.classList.toggle('reader-hide', shown > 0);
         }
         q.addEventListener('input', filter);

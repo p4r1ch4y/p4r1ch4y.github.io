@@ -16,10 +16,20 @@
         content="Field notes on public-interest tech, backend and security, Web3, and developer relations.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://p4r1ch4y.github.io/blog.html">
-    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/portfolio-preview.jpg">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/social/blog.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Field notes on public-interest tech, security and Web3">
+    <meta property="og:site_name" content="Subrata Choudhury">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@iamcsubrata">
+    <meta name="twitter:creator" content="@iamcsubrata">
+    <meta name="twitter:image" content="https://p4r1ch4y.github.io/assets/social/blog.png">
+    <meta name="twitter:image:alt" content="Field notes on public-interest tech, security and Web3">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="winter.css">
+    <link rel="stylesheet" href="blog-topics.css">
     <link rel="stylesheet" href="reader.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -43,9 +53,8 @@
 
         .blog-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
             gap: 2rem;
-            margin-bottom: 4rem;
         }
 
         .blog-card {
@@ -157,37 +166,43 @@
             </div>
         </div>
 
-        <div class="blog-grid">
+        <div id="topics">
+            <section class="topic" id="topic-apps" aria-labelledby="h-apps">
+            <div class="topic-head">
+                <h2 id="h-apps">Apps and projects</h2>
+                <p>Things I am building, and what I learned from them.</p>
+            </div>
+            <div class="blog-grid" data-topic="apps">
             <article class="blog-card">
-                <span class="blog-date">December 27, 2026</span>
-                <h2 class="blog-title">Newer Custom Kernels Are Not a Better Base, but Their Fixes Are Worth Taking</h2>
+                <span class="blog-date">December 28, 2026</span>
+                <h3 class="blog-title">Inside Smart Aspirant: a study planner built around one next step</h3>
                 <p class="blog-excerpt">
-                    Part 3. I compared the newest community kernels by their source code: one switched off a protection, none closed the hole mine closes, and five groups of fixes are worth taking.
+                    An in-depth look at Smart Aspirant, a free UPSC and SSC study planner: how the daily list is built, where your data lives, and where AI is kept out.
                 </p>
-                <a href="posts/newer-kernels-not-a-better-base.html" class="read-more">Read Article <i
+                <a href="posts/smart-aspirant-study-planner.html" class="read-more">Read Article <i
                         class="fas fa-arrow-right"></i></a>
             </article>
             <article class="blog-card">
-                <span class="blog-date">December 26, 2026</span>
-                <h2 class="blog-title">Running My Own Kernel for the First Time, Without Installing It</h2>
+                <span class="blog-date">December 28, 2026</span>
+                <h3 class="blog-title">SpendLens: a UPI expense tracker that stays offline</h3>
                 <p class="blog-excerpt">
-                    Part 2. Two checked backups of the phone's irreplaceable data, a patched kernel booted from memory, a battery comparison, and two ROM bugs found along the way.
+                    How SpendLens turns payment notifications into a private spending diary with no internet permission, and the small money bugs it had to solve.
                 </p>
-                <a href="posts/rom-first-kernel-trial.html" class="read-more">Read Article <i
+                <a href="posts/spendlens-offline-upi-tracker.html" class="read-more">Read Article <i
                         class="fas fa-arrow-right"></i></a>
             </article>
             <article class="blog-card">
-                <span class="blog-date">December 25, 2026</span>
-                <h2 class="blog-title">Why I Am Building My Own Custom ROM</h2>
+                <span class="blog-date">December 28, 2026</span>
+                <h3 class="blog-title">How to find a lost Bluetooth device by its signal</h3>
                 <p class="blog-excerpt">
-                    Part 1. Checking a phone's firmware against the official download, why popular custom ROMs did not fit, and why I patch a release image first.
+                    Why Bluetooth distance numbers mislead, and how SuperFind guides you to a lost earbud or tag with an honest search area, offline.
                 </p>
-                <a href="posts/custom-rom-own-build.html" class="read-more">Read Article <i
+                <a href="posts/superfind-find-bluetooth-device.html" class="read-more">Read Article <i
                         class="fas fa-arrow-right"></i></a>
             </article>
             <article class="blog-card">
                 <span class="blog-date">December 29, 2025</span>
-                <h2 class="blog-title">CIVIC: Client-side AI Guardian (eRaksha AI for Peace Project)</h2>
+                <h3 class="blog-title">CIVIC: Client-side AI Guardian (eRaksha AI for Peace Project)</h3>
                 <p class="blog-excerpt">
                     An on-device AI guardian that flags risky content and calls (misinformation, phishing, “digital
                     arrest” scams) in real time while preserving user privacy.
@@ -195,31 +210,61 @@
                 <a href="posts/civic-ai-guardian.html" class="read-more">Read Article <i
                         class="fas fa-arrow-right"></i></a>
             </article>
+            </div>
+            </section>
+            <section class="topic" id="topic-custom-rom" aria-labelledby="h-custom-rom">
+            <div class="topic-head">
+                <h2 id="h-custom-rom">My custom Android ROM</h2>
+                <p>A series. Start with Part 1.</p>
+            </div>
+            <div class="blog-grid" data-topic="custom-rom" data-order="series">
             <article class="blog-card">
-                <span class="blog-date">December 10, 2024</span>
-                <h2 class="blog-title">A Beginner's Guide to Use Arbitrum Stylus SDK</h2>
+                <span class="blog-date">December 25, 2026</span>
+                <h3 class="blog-title">Why I Am Building My Own Custom ROM</h3>
                 <p class="blog-excerpt">
-                    Learn how to write smart contracts in Rust, C, and C++ on Arbitrum using the Stylus SDK. A
-                    comprehensive guide for setting up your environment and deploying your first contract.
+                    Part 1. Checking a phone's firmware against the official download, why popular custom ROMs did not fit, and why I patch a release image first.
                 </p>
-                <a href="posts/arbitrum-stylus-guide.html" class="read-more">Read Article <i
+                <a href="posts/custom-rom-own-build.html" class="read-more">Read Article <i
                         class="fas fa-arrow-right"></i></a>
             </article>
-
             <article class="blog-card">
-                <span class="blog-date">December 8, 2024</span>
-                <h2 class="blog-title">DevRel Uni Cohort 6: Key Learnings & Insights</h2>
+                <span class="blog-date">December 26, 2026</span>
+                <h3 class="blog-title">Running My Own Kernel for the First Time, Without Installing It</h3>
                 <p class="blog-excerpt">
-                    A deep dive into the key takeaways from DevRel Uni Cohort 6 powered by Arbitrum. Covering strategic
-                    planning, storytelling, content creation, and scaling Web3 technologies.
+                    Part 2. Two checked backups of the phone's irreplaceable data, a patched kernel booted from memory, a battery comparison, and two ROM bugs found along the way.
                 </p>
-                <a href="posts/devrel-uni-cohort6.html" class="read-more">Read Article <i
+                <a href="posts/rom-first-kernel-trial.html" class="read-more">Read Article <i
                         class="fas fa-arrow-right"></i></a>
             </article>
-
+            <article class="blog-card">
+                <span class="blog-date">December 27, 2026</span>
+                <h3 class="blog-title">Newer Custom Kernels Are Not a Better Base, but Their Fixes Are Worth Taking</h3>
+                <p class="blog-excerpt">
+                    Part 3. I compared the newest community kernels by their source code: one switched off a protection, none closed the hole mine closes, and five groups of fixes are worth taking.
+                </p>
+                <a href="posts/newer-kernels-not-a-better-base.html" class="read-more">Read Article <i
+                        class="fas fa-arrow-right"></i></a>
+            </article>
+            </div>
+            </section>
+            <section class="topic" id="topic-guides" aria-labelledby="h-guides">
+            <div class="topic-head">
+                <h2 id="h-guides">Guides and fixes</h2>
+                <p>Practical help for a specific problem.</p>
+            </div>
+            <div class="blog-grid" data-topic="guides">
+            <article class="blog-card">
+                <span class="blog-date">December 28, 2026</span>
+                <h3 class="blog-title">Fixing .NET errors on Windows 7, with PUBG Lite</h3>
+                <p class="blog-excerpt">
+                    In 2020 I tried to run PUBG PC Lite on an old HP notebook with Windows 7. The game is discontinued, but the .NET fixes still help other old apps.
+                </p>
+                <a href="posts/fix-dotnet-errors-old-windows-apps.html" class="read-more">Read Article <i
+                        class="fas fa-arrow-right"></i></a>
+            </article>
             <article class="blog-card">
                 <span class="blog-date">September 15, 2025</span>
-                <h2 class="blog-title">Using Dodo's Adapter to Handle Payments in Your AI SaaS</h2>
+                <h3 class="blog-title">Using Dodo's Adapter to Handle Payments in Your AI SaaS</h3>
                 <p class="blog-excerpt">
                     Why building payments infrastructure from scratch is a trap for AI startups. How Dodo's adapter
                     simplifies global checkout, tax compliance, and automated metering.
@@ -227,6 +272,36 @@
                 <a href="posts/dodo-billing-sdk.html" class="read-more">Read Article <i
                         class="fas fa-arrow-right"></i></a>
             </article>
+            </div>
+            </section>
+            <section class="topic" id="topic-web3" aria-labelledby="h-web3">
+            <div class="topic-head">
+                <h2 id="h-web3">Web3 and DevRel</h2>
+                <p>Smart contracts and developer community.</p>
+            </div>
+            <div class="blog-grid" data-topic="web3">
+            <article class="blog-card">
+                <span class="blog-date">December 10, 2024</span>
+                <h3 class="blog-title">A Beginner's Guide to Use Arbitrum Stylus SDK</h3>
+                <p class="blog-excerpt">
+                    Learn how to write smart contracts in Rust, C, and C++ on Arbitrum using the Stylus SDK. A
+                    comprehensive guide for setting up your environment and deploying your first contract.
+                </p>
+                <a href="posts/arbitrum-stylus-guide.html" class="read-more">Read Article <i
+                        class="fas fa-arrow-right"></i></a>
+            </article>
+            <article class="blog-card">
+                <span class="blog-date">December 8, 2024</span>
+                <h3 class="blog-title">DevRel Uni Cohort 6: Key Learnings & Insights</h3>
+                <p class="blog-excerpt">
+                    A deep dive into the key takeaways from DevRel Uni Cohort 6 powered by Arbitrum. Covering strategic
+                    planning, storytelling, content creation, and scaling Web3 technologies.
+                </p>
+                <a href="posts/devrel-uni-cohort6.html" class="read-more">Read Article <i
+                        class="fas fa-arrow-right"></i></a>
+            </article>
+            </div>
+            </section>
         </div>
 
         <!-- Comments Section -->
@@ -265,6 +340,7 @@
     <!-- App Logic -->
     <script src="theme-switch.js"></script>
     <script src="app.js"></script>
+    <script src="blog-topics.js"></script>
     <script src="reader.js"></script>
     <script src="external-link-modal.js"></script>
     <script src="winter.js" defer></script>
