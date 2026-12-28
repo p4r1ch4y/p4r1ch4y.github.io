@@ -1,0 +1,41 @@
+name: Social cards
+
+on:
+  pull_request:
+    branches: [ main ]
+  # By hand from the Actions tab: remakes the cards and offers them as a download
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/site/package-lock.json
+
+      - run: npm ci
+        working-directory: tools/site
+
+      - name: Check that cards and tags are up to date
+        if: github.event_name == 'pull_request'
+        run: node cards.mjs check
+        working-directory: tools/site
+
+      - name: Remake the cards
+        if: github.event_name == 'workflow_dispatch'
+        run: node cards.mjs sync
+        working-directory: tools/site
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: social-cards
+          path: assets/social/

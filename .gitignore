@@ -13,3 +13,6 @@ Thumbs.db
 
 # Reference recordings (not site assets)
 *.webm
+
+# Dependencies of tools/site
+node_modules/

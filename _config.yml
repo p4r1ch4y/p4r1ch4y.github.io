@@ -35,6 +35,7 @@ social:
 # Exclude files from processing
 exclude:
   - README.md
+  - tools
   - Gemfile
   - Gemfile.lock
   - node_modules
