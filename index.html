@@ -145,7 +145,6 @@
             opacity: 0.7;
             margin-bottom: 2.5rem;
         }
-        .dots.bottom { margin: 3.5rem 0 0; }
 
         /* top bar */
         .topbar {
@@ -162,7 +161,7 @@
         #clock { font-variant-numeric: tabular-nums; }
         .icon-btn {
             background: none; border: none; color: var(--ink-muted); cursor: pointer;
-            font-size: 12px; padding: 2px; line-height: 1;
+            font-size: 13px; padding: 8px; margin: -8px -4px; line-height: 1;
         }
         .icon-btn:hover { color: var(--accent); }
 
@@ -238,8 +237,14 @@
             box-shadow: 0 0 0 3px rgba(107, 191, 130, 0.18);
         }
 
+        /* quick contact buttons and section links */
+        .quick { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.4rem; }
+        .jump { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1.5rem; font-size: 12px; }
+        .jump a { color: var(--ink-muted); padding: 0.35rem 0; }
+        .jump a:hover { color: var(--accent); }
+
         /* section */
-        section { margin-top: 3.25rem; }
+        section { margin-top: 3.25rem; scroll-margin-top: 1.5rem; }
         .sec-title {
             font-size: 13px; font-weight: 600; color: var(--ink);
             margin-bottom: 1.25rem; letter-spacing: 0.01em;
@@ -347,9 +352,6 @@
         }
         .switch:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
         .foot .meta { font-size: 11px; color: var(--ink-muted); }
-        .credit { margin-top: 1rem; font-size: 11px; color: var(--ink-muted); }
-        .credit a { color: var(--ink-soft); border-bottom: 1px dashed var(--line-strong); }
-        .credit a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
         .skip-link { position: absolute; left: -9999px; top: 0; z-index: 1000; padding: .5rem .9rem; background: #000; color: #fff; border: 2px solid var(--accent); border-radius: 6px; text-decoration: none; }
         .skip-link:focus { left: .75rem; top: .75rem; }
@@ -390,12 +392,24 @@
                 into <strong>simple, dependable software</strong>.</p>
             <p>Focus: digital public infrastructure, systems built for large scale, and technology for social good.</p>
             <div class="status"><span class="dot"></span> Open to opportunities · Kharagpur, IN</div>
+            <div class="quick">
+                <a class="switch" href="mailto:iamcsubrata@proton.me"><i class="fas fa-envelope" aria-hidden="true"></i> Email me</a>
+                <a class="switch" href="https://github.com/p4r1ch4y" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+                <a class="switch" href="https://linkedin.com/in/iamcsubrata" target="_blank" rel="noopener"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            </div>
         </div>
 
-        <!-- Projects -->
+        <nav class="jump" aria-label="On this page">
+            <a href="#blog">Blog</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#activity">Activity</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
         <!-- Latest blog post (dynamic) -->
-        <section>
-            <div class="sec-title">Latest from the Blog</div>
+        <section id="blog">
+            <h2 class="sec-title">Latest from the Blog</h2>
             <div class="card latest-card" data-post-card="latest">
                 <img class="latest-img" data-post="image" src="assets/social/blog.png" width="1200" height="630" alt="" loading="lazy" decoding="async">
                 <div class="card-head">
@@ -410,8 +424,10 @@
                 </div>
             </div>
         </section>
+
+        <!-- Projects -->
         <section id="projects">
-            <div class="sec-title">Projects I've Built</div>
+            <h2 class="sec-title">Projects I've Built</h2>
             <div class="card">
                 <div class="card-head">
                     <div class="card-title"><span class="proj-logo ph"><i class="fas fa-graduation-cap"></i></span><h3>Smart Aspirant</h3></div>
@@ -509,8 +525,8 @@
         </section>
 
         <!-- Experience -->
-        <section>
-            <div class="sec-title">Experience</div>
+        <section id="experience">
+            <h2 class="sec-title">Experience</h2>
             <div class="exp">
                 <div class="who"><span class="exp-logo ph"><i class="fas fa-landmark"></i></span>
                     <div><h3>Software Engineer</h3><span>Ministry of Electronics and Information Technology</span></div>
@@ -532,8 +548,8 @@
         </section>
 
         <!-- Activity graphs -->
-        <section>
-            <div class="sec-title">GitHub Activity <span style="font-weight:400;color:var(--ink-muted);font-size:11px;">(last 12 months)</span></div>
+        <section id="activity">
+            <h2 class="sec-title">GitHub Activity <span style="font-weight:400;color:var(--ink-muted);font-size:11px;">(last 12 months)</span></h2>
             <div class="hm-block" id="gh-block">
                 <div class="hm-cap"><span class="count" id="gh-count">Loading…</span><span style="color:var(--ink-muted);font-size:11px;">@p4r1ch4y</span></div>
                 <div class="hm-scroll"><div class="hm-inner" id="gh-graph"><div class="hm-loading">Fetching contributions…</div></div></div>
@@ -542,7 +558,7 @@
         </section>
 
         <section>
-            <div class="sec-title">OpenForge Activity <span style="font-weight:400;color:var(--ink-muted);font-size:11px;">(2026)</span></div>
+            <h2 class="sec-title">OpenForge Activity <span style="font-weight:400;color:var(--ink-muted);font-size:11px;">(2026)</span></h2>
             <div class="hm-block" id="of-block">
                 <div class="hm-cap"><span class="count" id="of-count"></span><span style="color:var(--ink-muted);font-size:11px;">internship</span></div>
                 <div class="hm-scroll"><div class="hm-inner" id="of-graph"></div></div>
@@ -554,7 +570,7 @@
 
         <!-- Tech -->
         <section>
-            <div class="sec-title">Technology &amp; Tools I Use</div>
+            <h2 class="sec-title">Technology &amp; Tools I Use</h2>
             <div class="tags">
                 <span><img class="tool-ico" src="assets/projects/logos/tools/typescript.svg" alt="" loading="lazy" onerror="this.remove()">TypeScript</span>
                 <span><img class="tool-ico" src="assets/projects/logos/tools/nodedotjs.svg" alt="" loading="lazy" onerror="this.remove()">Node.js</span>
@@ -574,7 +590,7 @@
 
         <!-- Connect -->
         <section id="contact">
-            <div class="sec-title">Connect with Me</div>
+            <h2 class="sec-title">Connect with Me</h2>
             <div class="connect">
                 <a href="https://github.com/p4r1ch4y" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
                 <a href="https://gitlab.com/p4r1ch4y" target="_blank" rel="noopener"><i class="fab fa-gitlab"></i> GitLab</a>
@@ -594,10 +610,6 @@
             <a class="switch" href="portfolio.html">Explore the full portfolio <i class="fas fa-arrow-right"></i></a>
             <span class="meta">© 2026 Subrata Choudhury</span>
         </div>
-        <p class="credit">Card layout inspired by
-            <a href="https://nikhilnigamnik.com/" target="_blank" rel="noopener">Nikhil Nigam</a>'s portfolio.</p>
-
-        <div class="dots bottom"></div>
     </div>
 
     <script src="theme-switch.js"></script>
