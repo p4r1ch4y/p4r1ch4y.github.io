@@ -72,9 +72,12 @@
                 <p>Hardly. What the newer kernels improve kept the phone awake for at most 83 minutes in 38 hours. The search for the missing NFC chip kept it awake for almost 11 hours. Removing NFC, already planned, helps far more. Two people in an owners' group also report heat with one of them. That is two reports without measurements, so treat it as a hint only.</p>
 
                 <h2>What I take from them</h2>
-                <p>Five groups of fixes, each applying cleanly on top of my first fix: three groups of publicly disclosed security fixes, one race condition in a secure-world driver, and one USB fix. The most urgent one closes a second hole that is open on my phone today. It is already closed in the kernel prepared for my own ROM. The kernel with both fixes is built, and the plan is the same as before: run it from memory first, then do one install that closes both holes.</p>
+                <p>Five groups of fixes, each applying cleanly on top of my first fix: three groups of publicly disclosed security fixes, one race condition in a secure-world driver, and one USB fix. The most urgent one closes a second hole that the kernel on my phone still had when I compared them. It is already closed in the kernel prepared for my own ROM. The kernel with both fixes is built, and the plan is the same as before: run it from memory first, then do one install that closes both holes.</p>
 
-                <h2>What is not proven</h2>
+                <h2>Update, December 29, 2026</h2>
+                <p>The kernel with both fixes has now run on the phone, loaded from memory, and passed my checks: calls in both directions, SMS, Wi-Fi, camera, a UPI payment and an alarm. A kernel with the other groups of fixes is built and on trial the same way. A second review was worth it: one of the USB fixes could have frozen the phone in a rare case, so I left it out. Nothing is installed permanently yet.</p>
+
+                <h2>What was not proven on December 27</h2>
                 <ul>
                     <li>The kernel with both fixes has not run on the phone yet, and the other fixes are not built.</li>
                     <li>The newer kernels were read, not tried on my phone.</li>
