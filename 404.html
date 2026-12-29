@@ -8,7 +8,10 @@
     <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f8f9fb':'#000000')})();</script>
     <meta name="robots" content="noindex">
     <title>404 - Page Not Found | Subrata Choudhury</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
@@ -46,6 +49,9 @@
             margin-bottom: 1rem;
             line-height: 1;
         }
+
+        /* Navy is unreadable on the black theme, so the number turns gold there. */
+        [data-theme="dark"] .error-code { background-image: linear-gradient(135deg, #f6e7b8, #d4a94f); }
 
         .error-message {
             font-size: 1.5rem;
@@ -87,7 +93,7 @@
 
         .btn--primary:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-neon);
+            box-shadow: var(--shadow-lg);
         }
 
         .btn--outline {
@@ -100,7 +106,7 @@
             background: var(--bg-glass);
         }
     </style>
-    <link rel="stylesheet" href="winter.css">
+    <link rel="stylesheet" href="/winter.css">
 </head>
 
 <body>
@@ -113,68 +119,21 @@
                 Let's get you back to exploring my portfolio!
             </p>
             <div class="error-actions">
-                <a href="index.html" class="btn btn--primary">
+                <a href="/index.html" class="btn btn--primary">
                     <i class="fas fa-home"></i>&nbsp; Go Home
                 </a>
-                <a href="index.html#projects" class="btn btn--outline">
+                <a href="/index.html#projects" class="btn btn--outline">
                     <i class="fas fa-folder"></i>&nbsp; View Projects
                 </a>
-                <a href="index.html#contact" class="btn btn--outline">
+                <a href="/index.html#contact" class="btn btn--outline">
                     <i class="fas fa-envelope"></i>&nbsp; Contact Me
                 </a>
             </div>
         </div>
     </main>
 
-    <script src="theme-switch.js"></script>
-    <!-- Particle Background -->
-    <div id="particles-container"></div>
-
-    <script>
-        // Simple particle effect for 404 page
-        function createParticle() {
-            const particle = document.createElement('div');
-            particle.style.position = 'fixed';
-            particle.style.width = '2px';
-            particle.style.height = '2px';
-            particle.style.background = '#00d4ff';
-            particle.style.borderRadius = '50%';
-            particle.style.pointerEvents = 'none';
-            particle.style.opacity = Math.random() * 0.5 + 0.1;
-            particle.style.left = Math.random() * window.innerWidth + 'px';
-            particle.style.top = Math.random() * window.innerHeight + 'px';
-            particle.style.zIndex = '-1';
-
-            document.getElementById('particles-container').appendChild(particle);
-
-            // Animate particle
-            let x = parseFloat(particle.style.left);
-            let y = parseFloat(particle.style.top);
-            let vx = (Math.random() - 0.5) * 2;
-            let vy = (Math.random() - 0.5) * 2;
-
-            function animate() {
-                x += vx;
-                y += vy;
-
-                if (x < 0 || x > window.innerWidth) vx *= -1;
-                if (y < 0 || y > window.innerHeight) vy *= -1;
-
-                particle.style.left = x + 'px';
-                particle.style.top = y + 'px';
-
-                requestAnimationFrame(animate);
-            }
-
-            animate();
-        }
-
-        // Create particles
-        for (let i = 0; i < 20; i++) {
-            setTimeout(() => createParticle(), i * 100);
-        }
-    </script>
-    <script src="winter.js" defer></script>
+    <script src="/theme-switch.js"></script>
+    <script src="/winter.js" defer></script>
 </body>
 
 </html>

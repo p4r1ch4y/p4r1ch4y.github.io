@@ -2069,7 +2069,7 @@ section[id], [id].section { scroll-margin-top: 76px; }
     .container { padding: 0 1.25rem; }
     .section-title { margin-bottom: 2.25rem; }
 
-    .hero { padding-top: 6rem; padding-bottom: 3rem; min-height: auto; }
+    .hero { padding: 6rem 1.25rem 3rem; min-height: auto; }
     .hero-title { font-size: clamp(2rem, 8vw, 2.6rem); overflow-wrap: anywhere; }
     .hero-subtitle { font-size: 1.05rem; }
     .hero-description { font-size: 0.97rem; }
