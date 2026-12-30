@@ -49,7 +49,7 @@
             <article class="blog-post-body">
                 <h1 class="blog-post-title">Newer custom kernels are not a better base, but their fixes are worth taking</h1>
                 <div class="blog-post-meta">
-                    <span>Date: December 27, 2026</span> • <span>Category: Android / Security</span> • <span>Part 3 of 3</span>
+                    <span>Date: December 27, 2026</span> • <span>Category: Android / Security</span> • <span>Part 3 of 4</span>
                 </div>
 
                 <p class="blog-post-tldr">TL;DR: I compared the newest community kernels for my phone by reading their source. Newer does not mean safer: one switched off a protection (CFI) and none closed the hole my kernel already closes. My kernel stays the base, and I take five groups of fixes from the others.</p>
@@ -59,7 +59,7 @@
                 <h2>The comparison</h2>
                 <div class="table-scroll"><table>
                     <tr><th>Kernel</th><th>Newer than mine</th><th>First fix inside</th><th>CFI protection</th><th>Verdict</th></tr>
-                    <tr><td>Release on the phone</td><td>No</td><td>No, I add it</td><td>Off</td><td>Bridge</td></tr>
+                    <tr><td>Older release of the same project</td><td>No</td><td>No, I add it</td><td>Off</td><td>Not the base</td></tr>
                     <tr><td>Next release of the same project</td><td>No</td><td>No, I add it</td><td>On</td><td>My base</td></tr>
                     <tr><td>Community kernel A</td><td>Slightly</td><td>No</td><td>Off</td><td>Source of fixes</td></tr>
                     <tr><td>Community kernel B</td><td>Slightly</td><td>No</td><td>Off</td><td>Second source</td></tr>
@@ -72,20 +72,19 @@
                 <p>Hardly. What the newer kernels improve kept the phone awake for at most 83 minutes in 38 hours. The search for the missing NFC chip kept it awake for almost 11 hours. Removing NFC, already planned, helps far more. Two people in an owners' group also report heat with one of them. That is two reports without measurements, so treat it as a hint only.</p>
 
                 <h2>What I take from them</h2>
-                <p>Five groups of fixes, each applying cleanly on top of my first fix: three groups of publicly disclosed security fixes, one race condition in a secure-world driver, and one USB fix. The most urgent one closes a second hole that the kernel on my phone still had when I compared them. It is already closed in the kernel prepared for my own ROM. The kernel with both fixes is built, and the plan is the same as before: run it from memory first, then do one install that closes both holes.</p>
+                <p>Five groups of fixes, each applying cleanly on top of my first fix: three groups of publicly disclosed security fixes, one race condition in a secure-world driver, and one USB fix. Every kernel with new fixes goes through the same routine as in Part 2: build it, review it, run it from memory first, then decide.</p>
 
                 <h2>Update, December 29, 2026</h2>
-                <p>The kernel with both fixes has now run on the phone, loaded from memory, and passed my checks: calls in both directions, SMS, Wi-Fi, camera, a UPI payment and an alarm. A kernel with the other groups of fixes is built and on trial the same way. A second review was worth it: one of the USB fixes could have frozen the phone in a rare case, so I left it out. Nothing is installed permanently yet.</p>
+                <p>I tried the fixes with the routine from Part 2, and calls, SMS, Wi-Fi, the camera and an alarm worked. A second review was worth it: one of the USB fixes could have frozen the phone in a rare case, so I left it out.</p>
 
                 <h2>What was not proven on December 27</h2>
                 <ul>
-                    <li>The kernel with both fixes has not run on the phone yet, and the other fixes are not built.</li>
                     <li>The newer kernels were read, not tried on my phone.</li>
-                    <li>How easily an app could use these holes on this phone was not checked.</li>
+                    <li>Battery use and heat of the newer kernels were not measured by me.</li>
                 </ul>
                 <p>Lesson from the series so far: a version number tells you what changed in the code, not whether the protections you rely on are still switched on. Compare the configuration and the fixes, then decide.</p>
 
-                <p><em>Previous: <a href="rom-first-kernel-trial.html">Part 2</a>. Start of the series: <a href="custom-rom-own-build.html">Part 1</a>.</em></p>
+                <p><em>Previous: <a href="rom-first-kernel-trial.html">Part 2</a>. Next: <a href="three-suspects-one-kernel.html">Part 4, three suspects and one kernel</a>. Start of the series: <a href="custom-rom-own-build.html">Part 1</a>.</em></p>
             </article>
             <div class="comments-section">
                 <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">

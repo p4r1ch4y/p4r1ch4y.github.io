@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+    <title>Three suspects, one kernel: what the logs really said - Subrata Choudhury</title>
+    <meta name="description" content="Three things looked like my new kernel's fault. Check them yourself, then work out how much battery life is left in an older phone.">
+    <link rel="canonical" href="https://p4r1ch4y.github.io/posts/three-suspects-one-kernel.html">
+    <meta property="og:title" content="Three suspects, one kernel: what the logs really said">
+    <meta property="og:description" content="Three things looked like my new kernel's fault. Check them yourself, then work out how much battery life is left in an older phone.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://p4r1ch4y.github.io/posts/three-suspects-one-kernel.html">
+    <meta property="og:image" content="https://p4r1ch4y.github.io/assets/social/three-suspects-one-kernel.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Three suspects, one kernel: what the logs really said">
+    <meta property="og:site_name" content="Subrata Choudhury">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@iamcsubrata">
+    <meta name="twitter:creator" content="@iamcsubrata">
+    <meta name="twitter:image" content="https://p4r1ch4y.github.io/assets/social/three-suspects-one-kernel.png">
+    <meta name="twitter:image:alt" content="Three suspects, one kernel: what the logs really said">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../reader.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Georgia&family=Courier+New&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="blog-post-page">
+    <div class="paper-container">
+        <!-- Google Translate Button -->
+        <div id="google_translate_element" style="position: absolute; top: 20px; right: 20px; z-index: 1000;"></div>
+        <script type="text/javascript">
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+            }
+        </script>
+        <script type="text/javascript"
+            src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+
+        <div class="paper-content">
+            <a href="../blog.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+
+            <article class="blog-post-body">
+                <h1 class="blog-post-title">Three suspects, one kernel: what the logs really said</h1>
+                <div class="blog-post-meta">
+                    <span>Date: December 31, 2026</span> • <span>Category: Android / Security</span> • <span>Part 4 of 4</span>
+                </div>
+
+                <p class="blog-post-tldr">TL;DR: After a trial of my own kernel, three things looked like its fault: high power use in sleep, a camera error and a flaky USB link. Checking each one changed the answer. Then the bigger question: how much can you still get out of a phone that is a few years old? Try the checks and the calculator yourself below.</p>
+
+                <style>
+                    .lab { margin: 0 0 2rem; padding: 1.1rem 1.15rem 1.2rem; background: var(--paper-callout); border: 1px solid var(--border-strong); border-radius: 12px; font-family: var(--font-main, system-ui, sans-serif); }
+                    .lab p { margin: 0 0 .9rem; font-family: inherit; font-size: .98rem; line-height: 1.6; }
+                    .lab p:last-child { margin-bottom: 0; }
+                    .lab .lab-tag { font-family: var(--font-mono, monospace); font-size: .85rem; color: var(--paper-accent); margin-bottom: .5rem; }
+                    .lab .row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+                    .lab button { min-height: 44px; padding: .5rem .95rem; font: inherit; font-size: .95rem; color: var(--paper-ink); background: var(--paper-sheet); border: 1px solid var(--border-strong); border-radius: 8px; cursor: pointer; }
+                    .lab button[aria-pressed="true"] { background: var(--paper-accent); border-color: var(--paper-accent); color: var(--paper-sheet); }
+                    .lab button:focus-visible, .lab input:focus-visible { outline: 3px solid var(--paper-accent); outline-offset: 2px; }
+                    .lab .bars { display: flex; align-items: flex-end; gap: 2px; height: 170px; border-bottom: 1px solid var(--paper-ink-soft); margin: 0 0 .6rem; }
+                    .lab .bars span { min-width: 3px; min-height: 2px; background: var(--paper-accent); border-radius: 2px 2px 0 0; transition: opacity .2s; }
+                    .lab .bars span.off { opacity: .16; }
+                    .lab .big { font-size: 1.7rem; font-weight: 700; color: var(--paper-heading); }
+                    .lab .note { font-size: .88rem; color: var(--paper-ink-soft); }
+                    .lab label { display: block; margin: 0 0 .4rem; font-size: .95rem; }
+                    .lab input { width: 100%; max-width: 15rem; min-height: 44px; padding: .4rem .7rem; font-family: var(--font-mono, monospace); font-size: 1rem; color: var(--paper-ink); background: var(--paper-sheet); border: 1px solid var(--border-strong); border-radius: 8px; }
+                    .lab input[type="range"] { display: block; max-width: none; padding: 0; margin: 0 0 1rem; background: none; border: 0; accent-color: var(--paper-accent); }
+                    .lab .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: .6rem; margin: 1rem 0; }
+                    .lab .parts div { padding: .6rem .7rem; background: var(--paper-sheet); border: 1px solid var(--border-color); border-radius: 8px; font-size: .88rem; }
+                    .lab .parts b { display: block; font-size: 1.35rem; color: var(--paper-heading); }
+                    .js-only { display: none; }
+                    .has-js .js-only { display: block; }
+                    .has-js .row.js-only { display: flex; }
+                    .has-js .no-js { display: none; }
+                    @media (prefers-reduced-motion: reduce) { .lab .bars span { transition: none; } }
+                </style>
+
+                <p>This is a short look back at one kernel trial from earlier this week. I write these posts after the fact, and I leave out device, version and security details on purpose.</p>
+
+                <h2>Suspect 1: the phone sleeps badly</h2>
+                <p>With the screen off, the new kernel used 101 mA, against 93 and 94 mA in the Part 2 comparison. That gap is small, and no two days of use are the same. But in deep sleep it used 79 mA, against 42 and 40 before. That looks bad.</p>
+                <p>So I split the average into its single stretches of deep sleep. Each bar is one stretch of at least ten minutes. Taller means more charge used, wider means it lasted longer.</p>
+                <div class="lab" id="lab-sleep">
+                    <p class="lab-tag">Try it: what is hiding in the average?</p>
+                    <div class="row js-only" role="group" aria-label="Which stretches to count">
+                        <button type="button" data-set="all" aria-pressed="true">Everything</button>
+                        <button type="button" data-set="most" aria-pressed="false">Without the tallest bar</button>
+                        <button type="button" data-set="night" aria-pressed="false">Only the night</button>
+                    </div>
+                    <div class="bars js-only" style="display:none" role="img" aria-label="Seventeen stretches of deep sleep. One of them used 247 mAh, all others 98 mAh or less."></div>
+                    <p class="js-only" aria-live="polite"><span class="big" data-out="ma"></span> <span data-out="text"></span></p>
+                    <p class="no-js">All stretches together average 75 mA. Without the one that used 247 mAh it is 59 mA. The night alone is 24 mA.</p>
+                    <p class="note">The phone counts charge in steps of about 49 mAh, so a short bar says little by itself. Very short stretches are left out here, which is why "Everything" gives 75 and not 79.</p>
+                </div>
+                <p>One single hour seems to use about a quarter of all the charge. The night was fine, so the kernel does let the phone sleep. So what happened in that hour?</p>
+                <p>Most likely nothing. In the raw records the charge counter normally falls in steps of about 49 mAh. In that hour it fell by 198 mAh in one single step, after the percentage had not moved for 46 minutes. That looks like a battery gauge correcting itself when the battery is low, not like an app or a kernel using power. I first called it an hour of high use. It took one more look at the raw numbers to see that it probably was not.</p>
+
+                <h2>Suspect 2: the camera error</h2>
+                <p>Every time the camera started, the log showed one error from the code that talks to a helper chip. The camera then carried on. I had changed a part of that code, so my change was the obvious suspect. The four starts within a minute were easy to explain: I was using an app that switches between the front and the back camera. I noticed no problem at all while using it.</p>
+                <p>The error line carried a number, <code>0x10000000</code>. It is not random. The driver packs a description of the call into it: which function is called, and how many blocks of data go in and out. You can unpack it here.</p>
+                <div class="lab" id="lab-code">
+                    <p class="lab-tag">Try it: unpack the number</p>
+                    <div class="js-only">
+                        <label for="lab-hex">Number from the log</label>
+                        <input id="lab-hex" value="0x10000000" maxlength="10" spellcheck="false" autocomplete="off">
+                        <div class="row" style="margin-top:.8rem">
+                            <button type="button" data-hex="0x10000000">The one from my log</button>
+                            <button type="button" data-hex="0x02020100">A made-up call with data</button>
+                        </div>
+                        <div class="parts">
+                            <div><b data-out="fn"></b>function number</div>
+                            <div><b data-out="in"></b>data blocks in</div>
+                            <div><b data-out="ou"></b>data blocks out</div>
+                        </div>
+                        <p aria-live="polite" data-out="verdict"></p>
+                    </div>
+                    <p class="no-js">The number means: function 16, no data blocks in, no data blocks out.</p>
+                </div>
+                <p>My change only deals with the data blocks. This call has none, so by the source code the changed lines never run. Not guilty. One question remains, and I leave it open on purpose: <strong>if the camera works fine, what is the error telling me?</strong> Switching cameras explains how often it appeared, not why. I have no older log with the camera in it, so I cannot say whether it was always there. Next time I capture the boring logs too, before changing anything.</p>
+
+                <h2>Suspect 3: the USB link</h2>
+                <p>During one session the cable link to the PC broke 49 times in ten minutes. A new kernel is an easy thing to blame. But the original kernel had shown about the same rate two weeks earlier, and the answer was simple: I was moving the phone around while it was plugged in.</p>
+                <p>My rule is ten quiet minutes on the cable before I start a new kernel. So, your turn.</p>
+                <div class="lab" id="lab-go">
+                    <p class="lab-tag">Try it: would you start?</p>
+                    <p>Battery full. File checksum right. The phone lies still and the link holds for six minutes, then drops once and is back a second later.</p>
+                    <div class="row js-only" role="group" aria-label="Your decision">
+                        <button type="button" data-go="yes" aria-pressed="false">Start, it came back</button>
+                        <button type="button" data-go="no" aria-pressed="false">Wait and test again</button>
+                    </div>
+                    <p class="js-only" aria-live="polite" data-out="go"></p>
+                    <p class="no-js">I waited. A rule that bends the first time it is inconvenient is not a rule.</p>
+                </div>
+
+                <h2>The one that really is guilty</h2>
+                <p>An old friend from Part 2: the service for an NFC chip this phone does not have. It kept the phone awake for 12.6 of 35 hours. It did much the same on the original kernel, so a new kernel does not cure it.</p>
+
+                <h2>The big question: how much is left in an old phone?</h2>
+                <p>My phone is a few years old and so is its chip. It is still quick enough for everything I do, and it has been a great companion. So how much better can software make it?</p>
+                <p>My measurement gives a first answer. In those 35 hours the screen was on for about a sixth of the time, but that sixth used 57 % of the charge. Everything the phone did with the screen off used the other 43 %. In my two earlier measurements the screen's part was even bigger, 67 and 71 %. That sets a limit: even a kernel that made sleep completely free could not save more than 43 % here.</p>
+                <div class="lab" id="lab-life">
+                    <p class="lab-tag">Try it: how much longer would the battery last?</p>
+                    <div class="js-only">
+                        <label for="life-off">Save with the screen off: <b data-out="off"></b></label>
+                        <input type="range" id="life-off" min="0" max="60" step="5" value="20">
+                        <label for="life-on">Save with the screen on: <b data-out="on"></b></label>
+                        <input type="range" id="life-on" min="0" max="60" step="5" value="0">
+                        <p aria-live="polite"><span class="big" data-out="gain"></span> <span data-out="hint"></span></p>
+                    </div>
+                    <p class="no-js">Saving 20 % with the screen off gives about 9 % more battery life. Saving 20 % with the screen on gives about 13 %.</p>
+                    <p class="note">Simple arithmetic on one measurement of my own use. It shows what a saving would be worth, not that it can be reached.</p>
+                </div>
+                <p>This is how I would rank it today:</p>
+                <ul>
+                    <li><strong>Stop what keeps it awake.</strong> The best target I have measured. How much charge it really saves is still open.</li>
+                    <li><strong>Mind the screen.</strong> Brightness and refresh rate work on the bigger share, and need no kernel at all.</li>
+                    <li><strong>Leave it room.</strong> Free storage and fewer background apps help an older phone stay smooth.</li>
+                    <li><strong>Tune the kernel.</strong> Worth doing, but I expect a small gain, not a new phone. The better reason for my own kernel is that I can keep it up to date.</li>
+                    <li><strong>Do not chase clock speed.</strong> It buys heat and wear, and the battery is already the oldest part.</li>
+                </ul>
+                <p>Software cannot make an old chip new or give a worn battery its capacity back. It can stop wasting what is there. For a good chip, that may be enough for a few more years.</p>
+
+                <h2>What is not proven</h2>
+                <ul>
+                    <li>That the jump in the charge counter was a gauge correction. It fits the records, but the gauge does not explain itself.</li>
+                    <li>Where the camera error comes from. I only know which lines of code did not cause it.</li>
+                    <li>How much any of the steps in my ranking saves. The order is my judgement, the 43 and 57 % are measured.</li>
+                </ul>
+                <p>Lesson from this part: the newest change is the first suspect, not the culprit. Split the average, unpack the number, and then look once more at the answer you like best.</p>
+
+                <p><em>Previous: <a href="newer-kernels-not-a-better-base.html">Part 3</a>. Start of the series: <a href="custom-rom-own-build.html">Part 1</a>.</em></p>
+
+                <script>
+                    (function () {
+                        var article = document.querySelector('.blog-post-body');
+                        article.classList.add('has-js');
+                        var q = function (root, name) { return root.querySelector('[data-out="' + name + '"]'); };
+                        var press = function (buttons, on) { buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === on)); }); };
+
+                        /* 1. Deep sleep: [minutes, mAh, part of the night] */
+                        var S = [[60, 50], [12, 0], [60, 0, 1], [120, 49, 1], [49, 0, 1], [60, 49, 1], [76, 50, 1], [27, 0], [60, 247], [16, 50], [60, 49], [21, 49], [14, 49], [13, 49], [28, 98], [17, 50], [16, 49]];
+                        var sleep = document.getElementById('lab-sleep'), bars = sleep.querySelector('.bars');
+                        bars.style.display = 'flex';
+                        S.forEach(function (s) {
+                            var b = document.createElement('span');
+                            b.style.flex = s[0] + ' 1 0';
+                            b.style.height = (s[1] / 247 * 100) + '%';
+                            b.title = s[0] + ' minutes, ' + s[1] + ' mAh';
+                            bars.appendChild(b);
+                        });
+                        var keep = {
+                            all: [function () { return true; }, 'on average. In Part 2 it was about 40.'],
+                            most: [function (s) { return s[1] < 247; }, 'on average, after leaving out one hour. Daytime stretches are short, so the counter steps blur them.'],
+                            night: [function (s) { return !!s[2]; }, 'on average over six quiet hours. This kernel can sleep.']
+                        };
+                        var sets = sleep.querySelectorAll('[data-set]');
+                        function show(btn) {
+                            var k = keep[btn.dataset.set], min = 0, mah = 0;
+                            S.forEach(function (s, i) {
+                                var on = k[0](s);
+                                bars.children[i].classList.toggle('off', !on);
+                                if (on) { min += s[0]; mah += s[1]; }
+                            });
+                            q(sleep, 'ma').textContent = Math.round(mah / (min / 60)) + ' mA';
+                            q(sleep, 'text').textContent = k[1];
+                            press(sets, btn);
+                        }
+                        sets.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
+                        show(sets[0]);
+
+                        /* 2. The packed number */
+                        var code = document.getElementById('lab-code'), input = document.getElementById('lab-hex');
+                        function unpack() {
+                            var ok = /^(0x)?[0-9a-f]{1,8}$/i.test(input.value.trim());
+                            var n = ok ? parseInt(input.value.trim().replace(/^0x/i, ''), 16) : 0;
+                            var a = (n >>> 16) & 255, b = (n >>> 8) & 255;
+                            q(code, 'fn').textContent = ok ? (n >>> 24) & 31 : '?';
+                            q(code, 'in').textContent = ok ? a : '?';
+                            q(code, 'ou').textContent = ok ? b : '?';
+                            q(code, 'verdict').textContent = !ok ? 'Use up to eight characters from 0 to 9 and a to f.'
+                                : a + b ? 'This call carries data, so my changed lines would run. A failure here would be worth a closer look.'
+                                    : 'No data in, no data out. The lines I changed have nothing to look at.';
+                        }
+                        input.addEventListener('input', unpack);
+                        code.querySelectorAll('[data-hex]').forEach(function (b) { b.addEventListener('click', function () { input.value = b.dataset.hex; unpack(); }); });
+                        unpack();
+
+                        /* 3. Start or wait */
+                        var go = document.getElementById('lab-go'), choices = go.querySelectorAll('[data-go]');
+                        choices.forEach(function (b) {
+                            b.addEventListener('click', function () {
+                                press(choices, b);
+                                q(go, 'go').textContent = b.dataset.go === 'no'
+                                    ? 'Same here. The second try stayed quiet for the full ten minutes. A rule that bends the first time it is inconvenient is not a rule.'
+                                    : 'It would probably have worked. But a check you skip once is a check you will skip again. I waited, and the second try passed.';
+                            });
+                        });
+
+                        /* 4. Battery life: 43 % of the charge with the screen off, 57 % with it on */
+                        var life = document.getElementById('lab-life'), offIn = document.getElementById('life-off'), onIn = document.getElementById('life-on');
+                        function lifeGain() {
+                            var off = +offIn.value, on = +onIn.value, left = 1 - 0.43 * off / 100 - 0.57 * on / 100, gain = Math.round((1 / left - 1) * 100);
+                            q(life, 'off').textContent = off + ' %';
+                            q(life, 'on').textContent = on + ' %';
+                            q(life, 'gain').textContent = '+' + gain + ' %';
+                            q(life, 'hint').textContent = 'battery life. ' + (!gain ? 'Move a slider.' : on > off ? 'The screen is the bigger share, so savings there count more.' : on === off ? 'Saving on both sides adds up.' : 'Now try the same value on the screen slider.');
+                        }
+                        offIn.addEventListener('input', lifeGain);
+                        onIn.addEventListener('input', lifeGain);
+                        lifeGain();
+                    })();
+                </script>
+            </article>
+            <div class="comments-section">
+                <hr style="border: 0; border-top: 1px solid #d4c5b0; margin: 40px 0;">
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 20px;">Comments</h3>
+                <!-- Giscus Comments -->
+                <script src="https://giscus.app/client.js" data-repo="p4r1ch4y/p4r1ch4y.github.io"
+                    data-repo-id="R_kgDOO9PUjw" data-category="General" data-category-id="DIC_kwDOO9PUj84CzZXi"
+                    data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
+                    data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en"
+                    crossorigin="anonymous" async>
+                    </script>
+            </div>
+        </div>
+    </div>
+    <!-- Floating theme toggle (animated view-transition switch) -->
+    <button id="post-theme-toggle" aria-label="Toggle theme" title="Toggle theme"
+        style="position:fixed;bottom:20px;right:20px;z-index:1000;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:var(--paper-sheet,var(--bg-card));color:var(--text-secondary);cursor:pointer;font-size:15px;box-shadow:var(--shadow-md);">
+        <i class="fas fa-moon"></i>
+    </button>
+    <script src="../theme-switch.js"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('post-theme-toggle');
+            var icon = btn.querySelector('i');
+            function sync() { var dark = document.documentElement.getAttribute('data-theme') !== 'light'; icon.className = dark ? 'fas fa-moon' : 'fas fa-sun'; }
+            sync();
+            btn.addEventListener('click', function () {
+                var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                var apply = function () { document.documentElement.setAttribute('data-theme', next); localStorage.setItem('theme', next); sync(); };
+                if (window.themeSwitch) window.themeSwitch(btn, apply); else apply();
+            });
+        })();
+    </script>
+    <script src="../reader.js"></script>
+    <script src="../external-link-modal.js"></script>
+</body>
+</html>

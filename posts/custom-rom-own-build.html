@@ -49,16 +49,16 @@
             <article class="blog-post-body">
                 <h1 class="blog-post-title">Why I am building my own custom ROM</h1>
                 <div class="blog-post-meta">
-                    <span>Date: December 25, 2026</span> • <span>Category: Android / Security</span> • <span>Part 1 of 3</span>
+                    <span>Date: December 25, 2026</span> • <span>Category: Android / Security</span> • <span>Part 1 of 4</span>
                 </div>
 
-                <p class="blog-post-tldr">TL;DR: The custom ROM on my everyday phone had stopped getting security fixes more than a year ago. I checked what is really on the phone, looked at the popular alternatives, and decided to build a small, repeatable patch of my own instead of trusting an image from a stranger.</p>
+                <p class="blog-post-tldr">TL;DR: A custom ROM is only as good as its updates, and I did not want mine to depend on someone else's schedule. I checked what is really on the phone, looked at the popular alternatives, and decided to build a small, repeatable patch of my own instead of trusting an image from a stranger.</p>
 
-                <p>A custom ROM replaces Android. It does not replace the modem or the bootloader, which come from the phone maker. That split decides most of what is safe to try, so this series starts there. Parts 2 and 3 cover the kernel work. All notes come from my own project logs, and every claim says how it was checked. I leave out device and version details on purpose.</p>
+                <p>A custom ROM replaces Android. It does not replace the modem or the bootloader, which come from the phone maker. That split decides most of what is safe to try, so this series starts there. Parts 2 to 4 cover the kernel work. All notes come from my own project logs, and every claim says how it was checked. I leave out device and version details on purpose.</p>
 
                 <h2>What is on the phone today</h2>
                 <p>I compared nearly 3,900 of its system files with the official download and every one matched. Another 1,500 or so can only be read with root access, so those stay unchecked, and I left root off on purpose.</p>
-                <p>The weak point is age. Security fixes stopped more than a year ago. One of the open kernel holes was already used in real attacks.</p>
+                <p>The weak point of any custom ROM is time. When its maker slows down or stops, the security fixes stop too. That is the reason for this project: I want to add them myself.</p>
 
                 <h2>The stock firmware stays</h2>
                 <p>The modem and bootloader come from the maker's own package. I checked my copy of that package: every image file matches its published checksum. It is also my way back if something goes wrong, although restoring it erases personal data.</p>
@@ -76,15 +76,14 @@
                 <p>A full source build needs a rented server for a few hours. Instead I take the monthly release of my current ROM and change files inside it on my own PC. It costs nothing and one script can repeat it each month.</p>
                 <div class="table-scroll"><table>
                     <tr><th>What the image route gives</th><th>What it cannot do</th></tr>
-                    <tr><td>Current security fixes instead of ones more than a year old</td><td>Sign the system apps with my own key</td></tr>
+                    <tr><td>Current security fixes quarterly</td><td>Sign the system apps with my own key</td></tr>
                     <tr><td>Google Play services stay, so banking and UPI apps should keep working (only the phone can prove this)</td><td>Remove the faked integrity answer built into the ROM's code</td></tr>
                     <tr><td>A battery-draining service for hardware the phone does not have is switched off</td><td>Add features that need source changes, such as per-app sensor blocking</td></tr>
                 </table></div>
                 <p>The new base is leaner: several Google apps are not in it, so I would install what I use from the Play Store. The switch will most likely wipe the phone, so the plan includes a full backup first. Nobody has tried the jump from the old release to the new base with data kept.</p>
 
                 <h2>Guarding the work itself</h2>
-                <p>An AI agent helps with this project, so I wrote two guards that read every shell command before it runs. One refuses writes to the phone. The other refuses access to signing keys. The first version had gaps: a <code>#</code> comment hid everything after it, and commands inside loops or scripts were not seen. After repair, 280 example calls pass, and a comparison with 7,274 real earlier commands changed 8 decisions (6 false alarms gone, 1 new question, 1 new refusal).</p>
-                <p>Two independent reviews each found faults in my repairs, so a guard change now counts as done only after a comparison on real commands and a look from a fresh agent. These guards catch mistakes. They would not stop a program written to get around them. The real protection is that only I hold the keys and only I flash the phone.</p>
+                <p>An AI agent helps with this project. I use guards that check its commands before they run, and every change to them is tested and reviewed. Decisions about the phone stay with me.</p>
 
                 <h2>What is not proven</h2>
                 <ul>
